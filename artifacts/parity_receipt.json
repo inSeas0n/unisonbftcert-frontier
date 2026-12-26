@@ -1,0 +1,23 @@
+{
+  "schema_version": "unisonbftcert.parity_receipt.v1",
+  "pass": true,
+  "golden_vectors_sha256": "3e3986fbf1186a87d1fa0694e6d82d790cfc1a9613d0fa9817632dc2d207b999",
+  "total_vectors": 128,
+  "declared_total": 128,
+  "exact_matches": 128,
+  "agreement_rate": 1.0,
+  "pearson_r": 1.0,
+  "max_abs_drift": 0.0,
+  "scalar_comparisons": 811,
+  "families": {
+    "p1_canonical_dot_and_quant": 16,
+    "p2_anti_steering_and_liveness": 16,
+    "p2_verified_gen_quorum": 16,
+    "p3_checkpoint_quorum_intersection": 16,
+    "p3_equivocation_slashing_digest": 16,
+    "p4_canonical_lowest_id_argmax": 16,
+    "p4_speculative_batch_verify": 16,
+    "p5_channel1_spherelut_bridge": 16
+  },
+  "mismatches": []
+}

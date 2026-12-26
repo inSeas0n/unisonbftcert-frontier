@@ -1,0 +1,44 @@
+{
+  "title": "UnisonBftCert: Pure-Init Lean 4.37.0 Verification of Byzantine Fault-Tolerant Canonical-Integer LLM Inference (arXiv:2612.08359)",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-25",
+  "creators": [
+    {
+      "name": "Endres, Jordan D.",
+      "orcid": "0009-0007-1081-324X"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "description": "<p>Pure-<code>Init</code> Lean 4 (v4.37.0, 0 Mathlib, 0 <code>sorry</code>, 0 <code>native_decide</code>) formal verification and zero-dependency exact-integer Python reference verifier grounded in Alberto Sonnino and Lefteris Kokoris-Kogias (<code>arXiv:2612.08359</code>), <em>Unison: Byzantine Fault Tolerant LLM Inference on Heterogeneous GPUs</em>. Consuming verbatim vendored <code>ConstellationCore v2.0.0</code> (<code>Consensus</code>, <code>LinAlg</code>, <code>RatQ</code>, <code>CryptoPrim</code>, <code>WireJson</code>, <code>Protocol</code>, <code>CertComb</code>; 49 canon refs across 7 pillars, 0 duplicates), <code>UnisonBftCert</code> certifies all five pillars (<code>P1</code>–<code>P5</code>): canonical exact-integer GEMM reduction-tree determinism and fixed-point quantization scaling invariance, <code>f+1</code> verified-generation honesty, anti-steering safety, and crash/omission liveness under <code>n >= 3f+1</code>, <code>2f+1</code> checkpoint quorum intersection and accountable Byzantine equivocation slashing with SHA-256 digest binding, canonical lowest-ID integer argmax reduction invariance and <code>K</code>-token speculative-batch verification soundness, and the Channel-1 <code>SphereLUT</code> / <code>mirage-bench</code> zero-float-drift bridge.</p><p>Across 17 positive Pure-<code>Init</code> Lean modules under <code>lean/</code> (16 project-owned + 1 verbatim vendored <code>ConstellationCoreSingle.lean</code>, 59/59 Lake jobs), the campaign establishes <strong>61</strong> audited project-owned public theorems (<strong>20</strong> zero-axiom <code>[]</code>, <strong>41</strong> <code>[propext]</code>, 0 <code>Classical.choice</code>, 0 <code>Quot.sound</code>) plus <strong>438</strong> vendored canon theorems (<strong>499</strong> public theorems total), <strong>40</strong> anonymous headline restatements with <strong>40</strong> <code>#guard_msgs</code> axiom pins in <code>lean/Challenge.lean</code> replayed across <strong>5/5</strong> independent Lean 4 kernels (<code>con-leche</code>, <code>con-ron</code>, <code>lean-kernel-challenge</code>, <code>leanchecker-paranoid</code>, <code>nanoda_bin</code>), <strong>9/9</strong> lowercase failing negative controls under <code>lean/neg/</code>, and <strong>128/128</strong> Lean-emitted balanced golden vectors verified bit-for-bit against <code>python/unison_bft.py</code> (<code>agreement_rate = 1.0</code>, <code>pearson_r = 1.0</code>, <code>max_abs_drift = 0.0</code>, including live SHA-256 hex digest parity), alongside <strong>4/4</strong> adversarial red-team classes (<code>RT1</code>–<code>RT4</code>) and a strictly read-only Channel-1 Connectome audit. Anti-Goodhart Dual-TCB accounting places Tier-1 specifications at <strong>1.1369%</strong> (49 / 4,310 project-owned code LOC; 4-strata disjoint sum 49 + 391 + 1,600 + 2,270 = 4,310 LOC, excluding 5,726 LOC vendored canon; 5-strata repo total 10,036 LOC, full-repo ratio 0.4882%, 0-LOC delta vs. <code>rc trust-audit boundary</code>).</p><p><strong>Attribution &amp; Non-Affiliation:</strong> Independent personal research by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance from Gemini 4 Neon (XHigh); all Lean proofs, negative controls, golden-vector parity checks, and 5-kernel replays were independently machine-verified. Not affiliated with, endorsed by, or sponsored by the authors of <code>arXiv:2612.08359</code>, Mysten Labs, Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio. Code is licensed MIT, data/receipts CC0-1.0, and documentation CC-BY-4.0.</p>",
+  "keywords": [
+    "Byzantine fault tolerance",
+    "LLM inference verification",
+    "canonical integer arithmetic",
+    "quorum intersection",
+    "equivocation slashing",
+    "speculative decoding",
+    "Lean 4",
+    "formal verification",
+    "ConstellationCore",
+    "Palomar"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://jordanendres.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25448872",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2612.08359",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
+}

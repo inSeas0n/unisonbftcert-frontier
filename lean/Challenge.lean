@@ -1,0 +1,445 @@
+/-
+  Challenge — Palomar Mirror of Headline P1–P5 Theorems, Separation Witnesses & Capstone
+  Pure-Init Lean 4.37.0 (0 Mathlib, 0 sorryAx, 0 native_decide, 0 Classical.choice, 0 Quot.sound).
+  Every headline theorem is restated as an anonymous `example` and pinned with
+  `#guard_msgs (whitespace := lax) in #print axioms` confirming axioms strictly <= {propext}.
+-/
+import UnisonBftCert
+
+open ConstellationCore
+open ConstellationCore.RatQ
+open ConstellationCore.LinAlg
+open ConstellationCore.Protocol
+open ConstellationCore.Consensus
+open ConstellationCore.CryptoPrim
+open ConstellationCore.WireJson
+open ConstellationCore.WireJson.Golden
+open UnisonBftCert
+open UnisonBftCert.Core
+open UnisonBftCert.Spec
+open UnisonBftCert.Proofs
+
+/-! ### P1: Canonical Exact-Integer GEMM & Quantization Determinism (`UB01`, `UB02`, `W2`) -/
+
+example (t : RedTree) : t.eval = sumInt t.flatten :=
+  ub01_redTree_eval_eq_sumInt t
+
+example (tA tB : RedTree) (hflat : tA.flatten = tB.flatten) :
+    CanonicalDotDeterminismSpec tA.eval tB.eval :=
+  ub01_heterogeneous_tree_invariance tA tB hflat
+
+example (w1 w2 w3 x1 x2 x3 : Int) :
+    CanonicalDotDeterminismSpec
+      (dot3VendorA w1 w2 w3 x1 x2 x3)
+      (dot3VendorB w1 w2 w3 x1 x2 x3) :=
+  ub01_dot_three_term_reassoc_comm w1 w2 w3 x1 x2 x3
+
+example (ws xs : List Int) :
+    sumInt (prodTermsList ws xs) = dotIntList ws xs :=
+  ub01_prodTerms_sum_eq_dotIntList ws xs
+
+example (ws xs : List Int) (hlen : ws.length = xs.length) :
+    CanonicalDotDeterminismSpec (dotIntList ws xs) (dotIntList ws.reverse xs.reverse) :=
+  ub01_dotIntList_reverse_invariance ws xs hlen
+
+example {m k n : Nat} (c : Int)
+    (u v w : Fin k → Int) (A : Fin m → Fin k → Int) (B : Fin k → Fin n → Int) :
+    dotInt u v = dotInt v u ∧
+    dotInt (vecAdd u v) w = dotInt u w + dotInt v w ∧
+    dotInt (vecScale c u) v = c * dotInt u v ∧
+    (∀ i j, matMul (fun r t => c * A r t) B i j = c * matMul A B i j) :=
+  ub01_dotInt_fin_comm_and_linearity c u v w A B
+
+example (acc1 acc2 scaleQ : Int) :
+    CanonicalQuantScaleSpec acc1 acc2 scaleQ :=
+  ub02_fixed_point_quant_scale_invariance acc1 acc2 scaleQ
+
+example (tA tB : RedTree) (scaleQ : Int) (hq : (0 : Int) < scaleQ) (hflat : tA.flatten = tB.flatten) :
+    quantFloor tA.eval scaleQ = quantFloor tB.eval scaleQ ∧
+    quantEdiv tA.eval scaleQ = quantEdiv tB.eval scaleQ ∧
+    quantFloor tA.eval scaleQ = quantEdiv tA.eval scaleQ ∧
+    RatQ.eqv (RatQ.ofIntDen tA.eval scaleQ hq) (RatQ.ofIntDen tB.eval scaleQ hq) :=
+  ub02_quant_layer_tree_determinism tA tB scaleQ hq hflat
+
+example (ws xs : List Int) (scaleQ : Int) (hlen : ws.length = xs.length) :
+    canonicalIntLayer ws xs scaleQ = reversedIntLayer ws xs scaleQ :=
+  ub02_canonical_vs_reversed_layer_eq ws xs scaleQ hlen
+
+example :
+    CanonicalDotDeterminismSpec w2AccA w2AccB ∧
+    w2AccA = 1000 ∧ w2AccB = 1000 ∧
+    w2FpA = 1000 ∧ w2FpB = 1001 ∧ w2FpA ≠ w2FpB :=
+  p1_w2_exact_int_vs_fp_drift
+
+/-! ### P2: Verified-Generation `f + 1` Honesty, Anti-Steering & Liveness (`UB03`–`UB05`, `W1`) -/
+
+example {n : Nat} (f : Nat) (byz cert : Fin n → Bool) :
+    VerifiedGenHonestySpec f byz cert :=
+  ub03_verified_gen_f_plus_1_honesty f byz cert
+
+example (n f B certSz byzInCert : Nat)
+    (hn : 3 * f + 1 ≤ n) (hB : B ≤ f) (hcert : f + 1 ≤ certSz) (hbc : byzInCert ≤ B) :
+    1 ≤ certSz - byzInCert :=
+  ub03_card_honest_ge_one n f B certSz byzInCert hn hB hcert hbc
+
+example {n : Nat} (f : Nat) (byz cert : Fin n → Bool) (proposedTok canonicalTok : Nat) :
+    VerifiedGenAntiSteeringSpec f byz cert proposedTok canonicalTok :=
+  ub04_verified_gen_anti_steering f byz cert proposedTok canonicalTok
+
+example {n : Nat} (f : Nat) (byz : Fin n → Bool) :
+    VerifiedGenLivenessSpec f byz :=
+  ub05_liveness_under_f_byzantine f byz
+
+example {n : Nat} (f : Nat) (byz cert : Fin n → Bool)
+    (hn : 3 * f + 1 ≤ n) (hbyz : countFin byz ≤ f) (hacc : verifiedGenCertAccept f cert = true) :
+    1 ≤ honestSignersInCert byz cert ∧ ∃ v : Fin n, cert v = true ∧ byz v = false :=
+  p2_verifiedGenCertAccept_sound f byz cert hn hbyz hacc
+
+example :
+    bftClusterValid w1Cluster = true ∧
+    countFin w1Byz = 2 ∧ countFin w1SubCert = 2 ∧
+    honestSignersInCert w1Byz w1SubCert = 0 ∧
+    verifiedGenCertAccept w1Cluster.f w1SubCert = false ∧
+    w1ProposedSteered ≠ w1CanonicalTok ∧
+    verifiedGenCertAccept w1Cluster.f w1ValidCert = true ∧
+    honestSignersInCert w1Byz w1ValidCert = 1 :=
+  p2_w1_subthreshold_steering_separation
+
+/-! ### P3: `2f + 1` Checkpoint Quorum Intersection & Equivocation Slashing (`UB06`, `UB07`, `W3`) -/
+
+example {n : Nat} (f : Nat) (byz q1 q2 : Fin n → Bool) :
+    CheckpointQuorumIntersectionSpec f byz q1 q2 :=
+  ub06_checkpoint_quorum_intersection f byz q1 q2
+
+example {n : Nat} (f : Nat) (byz q1 q2 : Fin n → Bool) (tok1 tok2 : Nat) :
+    EquivocationSlashingSpec f byz q1 q2 tok1 tok2 :=
+  ub07_equivocation_safety_no_conflict f byz q1 q2 tok1 tok2
+
+example {n : Nat} (f : Nat) (byz q1 q2 : Fin n → Bool) (tok1 tok2 : Nat)
+    (hn : n = 3 * f + 1) (hq1 : 2 * f + 1 ≤ countFin q1) (hq2 : 2 * f + 1 ≤ countFin q2)
+    (hne : tok1 ≠ tok2)
+    (hhon : ∀ v : Fin n, byz v = false → q1 v = true → q2 v = true → tok1 = tok2) :
+    f + 1 ≤ quorumIntersectionCount q1 q2 ∧
+    (∀ v : Fin n, q1 v = true → q2 v = true →
+      byz v = true ∧ isSlashableEquivocator q1 q2 tok1 tok2 v = true) ∧
+    f + 1 ≤ countFin byz :=
+  ub07_equivocation_slashing_accountability f byz q1 q2 tok1 tok2 hn hq1 hq2 hne hhon
+
+example {n f : Nat} (vr : VoteRecord n) (tok1 tok2 : Nat)
+    (hn : n = 3 * f + 1) (h1 : 2 * f + 1 ≤ quorumVotes vr tok1)
+    (h2 : 2 * f + 1 ≤ quorumVotes vr tok2) :
+    tok1 = tok2 :=
+  p3_consensus_election_safety_bridge vr tok1 tok2 hn h1 h2
+
+example {s0 s : CheckpointChainState} (hr : ReachableFrom checkpointTransSys s0 s) :
+    s0.commitStep ≤ s.commitStep ∧ ¬ (s.commitStep < s0.commitStep) ∧ s0.epoch ≤ s.epoch :=
+  p3_checkpoint_commit_mono_no_rollback hr
+
+example (epoch stepIdx tokId : Nat) :
+    digestEq (checkpointDigest epoch stepIdx tokId) (checkpointDigest epoch stepIdx tokId) = true ∧
+    (padSha256 (checkpointWireBytes epoch stepIdx tokId)).length % 64 = 0 :=
+  p3_checkpoint_digest_deterministic epoch stepIdx tokId
+
+example :
+    checkpointQuorumAccept 1 w3Quorum1 = true ∧
+    checkpointQuorumAccept 1 w3Quorum2 = true ∧
+    quorumIntersectionCount w3Quorum1 w3Quorum2 = 2 ∧
+    isSlashableEquivocator w3Quorum1 w3Quorum2 7 99 ⟨0, by decide⟩ = true ∧
+    isSlashableEquivocator w3Quorum1 w3Quorum2 7 99 ⟨1, by decide⟩ = true :=
+  p3_w3_quorum_intersection_slash_witness
+
+/-! ### P4: Canonical Lowest-ID Argmax & `K`-Token Speculative Batch Soundness (`UB08`, `UB09`) -/
+
+example (l0 l1 l2 : Int) :
+    pickLR3 l0 l1 l2 = pickRL3 l0 l1 l2 ∧
+    l0 ≤ valPick3 l0 l1 l2 (pickLR3 l0 l1 l2) ∧
+    l1 ≤ valPick3 l0 l1 l2 (pickLR3 l0 l1 l2) ∧
+    l2 ≤ valPick3 l0 l1 l2 (pickLR3 l0 l1 l2) ∧
+    (pickLR3 l0 l1 l2 = 1 → l0 < l1) ∧
+    (pickLR3 l0 l1 l2 = 2 → l0 < l2 ∧ l1 < l2) :=
+  ub08_argmax3_lr_eq_rl l0 l1 l2
+
+example (logits : List Int) (i1 i2 : Nat) (v1 v2 : Int)
+    (h1 : CanonicalArgmaxSpec logits i1 v1) (h2 : CanonicalArgmaxSpec logits i2 v2) :
+    i1 = i2 ∧ v1 = v2 :=
+  ub08_argmax_unique_of_canonical_spec logits i1 i2 v1 v2 h1 h2
+
+example (x : Int) (xs : List Int) :
+    CanonicalArgmaxSpec (x :: xs) (argmaxLR x xs).1 (argmaxLR x xs).2 :=
+  ub08_argmaxLR_satisfies_canonical_spec x xs
+
+example (x : Int) (xs : List Int) :
+    CanonicalArgmaxSpec (x :: xs) (argmaxRL x xs).1 (argmaxRL x xs).2 :=
+  ub08_argmaxRL_satisfies_canonical_spec x xs
+
+example (x : Int) (xs : List Int) :
+    argmaxLR x xs = argmaxRL x xs :=
+  ub08_argmaxLR_eq_argmaxRL x xs
+
+example (proposed canonical : List Int) :
+    verifySpecBatch proposed canonical = true ↔ proposed = canonical :=
+  ub09_verifySpecBatch_iff_eq proposed canonical
+
+example (proposed canonical : List Int) :
+    SpeculativeBatchSoundnessSpec
+      proposed.length specBatchCertRounds (seqTokenRounds proposed.length)
+      proposed canonical (verifySpecBatch proposed canonical) :=
+  ub09_spec_batch_soundness proposed canonical
+
+example (proposed canonical : List Int)
+    (k : Nat) (hp : k < proposed.length) (hc : k < canonical.length)
+    (hne : proposed[k] ≠ canonical[k]) :
+    verifySpecBatch proposed canonical = false :=
+  ub09_spec_batch_single_poison_rejects proposed canonical k hp hc hne
+
+/-! ### P5: Channel-1 SphereLUT / `mirage-bench` Zero-Float-Drift Bridge (`UB10`) & Hygiene -/
+
+example (sBest sRunner : Int) (scaleQ : Nat) (hq : 0 < scaleQ) :
+    Channel1ZeroFloatDriftSpec sBest sRunner (exactMarginRatQ sBest sRunner scaleQ hq) :=
+  ub10_channel1_zero_float_drift sBest sRunner scaleQ hq
+
+example (sBest sRunner : Int) (hmargin : (1 : Int) ≤ sBest - sRunner) :
+    sRunner < sBest ∧ integerArgmaxFlip sBest sRunner = false :=
+  ub10_no_integer_flip_of_margin sBest sRunner hmargin
+
+example (wDense wPacked act : List Int) (scaleQ : Int)
+    (hmatch : sphereLutPackedExactMatch wDense wPacked = true) :
+    wDense = wPacked ∧
+    dotIntList wDense act = dotIntList wPacked act ∧
+    canonicalIntLayer wDense act scaleQ = canonicalIntLayer wPacked act scaleQ :=
+  p5_spherelut_packed_exact_zero_drift wDense wPacked act scaleQ hmatch
+
+example {n : Nat} (f : Nat) (byz cert : Fin n → Bool)
+    (wDense wPacked act : List Int) (sBest sRunner : Int) (scaleQ : Nat) (hq : 0 < scaleQ)
+    (hbyz : countFin byz ≤ f)
+    (hgate : channel1AuditGate f cert wDense wPacked sBest sRunner = true) :
+    1 ≤ honestSignersInCert byz cert ∧
+    (∃ v : Fin n, cert v = true ∧ byz v = false) ∧
+    dotIntList wDense act = dotIntList wPacked act ∧
+    sRunner < sBest ∧
+    RatQ.lt RatQ.zero (exactMarginRatQ sBest sRunner scaleQ hq) ∧
+    integerArgmaxFlip sBest sRunner = false :=
+  p5_channel1_audit_gate_sound f byz cert wDense wPacked act sBest sRunner scaleQ hq hbyz hgate
+
+example :
+    (1 : Int) ≤ ch1WitnessBest - ch1WitnessRunner ∧
+    ch1WitnessRunner < ch1WitnessBest ∧
+    RatQ.eqv
+      (exactMarginRatQ ch1WitnessBest ch1WitnessRunner ch1WitnessScaleQ (by decide))
+      (RatQ.mkQ 1 4) ∧
+    RatQ.lt RatQ.zero
+      (exactMarginRatQ ch1WitnessBest ch1WitnessRunner ch1WitnessScaleQ (by decide)) ∧
+    integerArgmaxFlip ch1WitnessBest ch1WitnessRunner = false :=
+  p5_channel1_witness_zero_drift
+
+example (cs : List Char) :
+    noRawCrLfChars (jsonEscapeChars cs) = true :=
+  unisonbftcert_wire_json_lf_hygiene cs
+
+example (rows : List (List Char × List Char × Bool × List Char))
+    (h : ∀ r, r ∈ rows → noRawCrLfChars r.2.2.2 = true) :
+    noRawCrLfChars (buildGoldenRowsChars rows) = true :=
+  unisonbftcert_golden_rows_lf_hygiene rows h
+
+example
+    (tA tB : RedTree) (scaleQ : Int) (hflat : tA.flatten = tB.flatten)
+    {n : Nat} (f : Nat) (byz cert q1 q2 : Fin n → Bool)
+    (proposedTok canonicalTok tok1 tok2 : Nat)
+    (x : Int) (xs proposedBatch canonicalBatch : List Int)
+    (sBest sRunner : Int) (chScale : Nat) (hch : 0 < chScale) :
+    CanonicalDotDeterminismSpec tA.eval tB.eval ∧
+    CanonicalQuantScaleSpec tA.eval tB.eval scaleQ ∧
+    VerifiedGenHonestySpec f byz cert ∧
+    VerifiedGenAntiSteeringSpec f byz cert proposedTok canonicalTok ∧
+    VerifiedGenLivenessSpec f byz ∧
+    CheckpointQuorumIntersectionSpec f byz q1 q2 ∧
+    EquivocationSlashingSpec f byz q1 q2 tok1 tok2 ∧
+    (argmaxLR x xs = argmaxRL x xs) ∧
+    SpeculativeBatchSoundnessSpec
+      proposedBatch.length specBatchCertRounds (seqTokenRounds proposedBatch.length)
+      proposedBatch canonicalBatch (verifySpecBatch proposedBatch canonicalBatch) ∧
+    Channel1ZeroFloatDriftSpec sBest sRunner (exactMarginRatQ sBest sRunner chScale hch) :=
+  unisonbftcert_frontier_complete_pack tA tB scaleQ hflat f byz cert q1 q2
+    proposedTok canonicalTok tok1 tok2 x xs proposedBatch canonicalBatch sBest sRunner chScale hch
+
+example :
+    CanonicalDotDeterminismSpec w2AccA w2AccB ∧
+    ((0 : Int) < 8 ∧ CanonicalQuantScaleSpec w2AccA w2AccB 8) ∧
+    (3 * 1 + 1 ≤ 4 ∧ countFin w3Byz ≤ 1 ∧ 1 + 1 ≤ countFin w3Quorum1) ∧
+    VerifiedGenHonestySpec 1 w3Byz w3Quorum1 ∧
+    VerifiedGenAntiSteeringSpec 1 w3Byz w3Quorum1 7 7 ∧
+    VerifiedGenLivenessSpec 1 w3Byz ∧
+    (4 = 3 * 1 + 1 ∧ 2 * 1 + 1 ≤ countFin w3Quorum1 ∧ 2 * 1 + 1 ≤ countFin w3Quorum2) ∧
+    CheckpointQuorumIntersectionSpec 1 w3Byz w3Quorum1 w3Quorum2 ∧
+    EquivocationSlashingSpec 1 w3Byz w3Quorum1 w3Quorum2 7 7 ∧
+    CanonicalArgmaxSpec [1000, 992, 512] (argmaxLR 1000 [992, 512]).1 (argmaxLR 1000 [992, 512]).2 ∧
+    (argmaxLR 1000 [992, 512] = argmaxRL 1000 [992, 512]) ∧
+    (2 ≤ [7, 8, 12].length ∧
+      SpeculativeBatchSoundnessSpec [7, 8, 12].length specBatchCertRounds (seqTokenRounds [7, 8, 12].length)
+        [7, 8, 12] [7, 8, 12] (verifySpecBatch [7, 8, 12] [7, 8, 12])) ∧
+    ((1 : Int) ≤ ch1WitnessBest - ch1WitnessRunner ∧
+      Channel1ZeroFloatDriftSpec ch1WitnessBest ch1WitnessRunner
+        (exactMarginRatQ ch1WitnessBest ch1WitnessRunner ch1WitnessScaleQ (by decide))) :=
+  nonvacuity_valid_unison_inhabitant
+
+/-! ### Palomar `#print axioms` Pins (40 Headline Theorems, Strictly `<= {propext}`) -/
+
+/-- info: 'UnisonBftCert.Proofs.ub01_redTree_eval_eq_sumInt' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.ub01_redTree_eval_eq_sumInt
+
+/-- info: 'UnisonBftCert.Proofs.ub01_heterogeneous_tree_invariance' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.ub01_heterogeneous_tree_invariance
+
+/-- info: 'UnisonBftCert.Proofs.ub01_dot_three_term_reassoc_comm' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.ub01_dot_three_term_reassoc_comm
+
+/-- info: 'UnisonBftCert.Proofs.ub01_prodTerms_sum_eq_dotIntList' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.ub01_prodTerms_sum_eq_dotIntList
+
+/-- info: 'UnisonBftCert.Proofs.ub01_dotIntList_reverse_invariance' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.ub01_dotIntList_reverse_invariance
+
+/-- info: 'UnisonBftCert.Proofs.ub01_dotInt_fin_comm_and_linearity' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.ub01_dotInt_fin_comm_and_linearity
+
+/-- info: 'UnisonBftCert.Proofs.ub02_fixed_point_quant_scale_invariance' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.ub02_fixed_point_quant_scale_invariance
+
+/-- info: 'UnisonBftCert.Proofs.ub02_quant_layer_tree_determinism' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.ub02_quant_layer_tree_determinism
+
+/-- info: 'UnisonBftCert.Proofs.ub02_canonical_vs_reversed_layer_eq' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.ub02_canonical_vs_reversed_layer_eq
+
+/-- info: 'UnisonBftCert.Proofs.p1_w2_exact_int_vs_fp_drift' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.p1_w2_exact_int_vs_fp_drift
+
+/-- info: 'UnisonBftCert.Proofs.ub03_verified_gen_f_plus_1_honesty' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.ub03_verified_gen_f_plus_1_honesty
+
+/-- info: 'UnisonBftCert.Proofs.ub03_card_honest_ge_one' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.ub03_card_honest_ge_one
+
+/-- info: 'UnisonBftCert.Proofs.ub04_verified_gen_anti_steering' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.ub04_verified_gen_anti_steering
+
+/-- info: 'UnisonBftCert.Proofs.ub05_liveness_under_f_byzantine' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.ub05_liveness_under_f_byzantine
+
+/-- info: 'UnisonBftCert.Proofs.p2_verifiedGenCertAccept_sound' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.p2_verifiedGenCertAccept_sound
+
+/-- info: 'UnisonBftCert.Proofs.p2_w1_subthreshold_steering_separation' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.p2_w1_subthreshold_steering_separation
+
+/-- info: 'UnisonBftCert.Proofs.ub06_checkpoint_quorum_intersection' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.ub06_checkpoint_quorum_intersection
+
+/-- info: 'UnisonBftCert.Proofs.ub07_equivocation_safety_no_conflict' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.ub07_equivocation_safety_no_conflict
+
+/-- info: 'UnisonBftCert.Proofs.ub07_equivocation_slashing_accountability' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.ub07_equivocation_slashing_accountability
+
+/-- info: 'UnisonBftCert.Proofs.p3_consensus_election_safety_bridge' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.p3_consensus_election_safety_bridge
+
+/-- info: 'UnisonBftCert.Proofs.p3_checkpoint_commit_mono_no_rollback' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.p3_checkpoint_commit_mono_no_rollback
+
+/-- info: 'UnisonBftCert.Proofs.p3_checkpoint_digest_deterministic' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.p3_checkpoint_digest_deterministic
+
+/-- info: 'UnisonBftCert.Proofs.p3_w3_quorum_intersection_slash_witness' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.p3_w3_quorum_intersection_slash_witness
+
+/-- info: 'UnisonBftCert.Proofs.ub08_argmax3_lr_eq_rl' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.ub08_argmax3_lr_eq_rl
+
+/-- info: 'UnisonBftCert.Proofs.ub08_argmax_unique_of_canonical_spec' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.ub08_argmax_unique_of_canonical_spec
+
+/-- info: 'UnisonBftCert.Proofs.ub08_argmaxLR_satisfies_canonical_spec' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.ub08_argmaxLR_satisfies_canonical_spec
+
+/-- info: 'UnisonBftCert.Proofs.ub08_argmaxRL_satisfies_canonical_spec' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.ub08_argmaxRL_satisfies_canonical_spec
+
+/-- info: 'UnisonBftCert.Proofs.ub08_argmaxLR_eq_argmaxRL' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.ub08_argmaxLR_eq_argmaxRL
+
+/-- info: 'UnisonBftCert.Proofs.ub09_verifySpecBatch_iff_eq' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.ub09_verifySpecBatch_iff_eq
+
+/-- info: 'UnisonBftCert.Proofs.ub09_spec_batch_soundness' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.ub09_spec_batch_soundness
+
+/-- info: 'UnisonBftCert.Proofs.ub09_spec_batch_single_poison_rejects' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.ub09_spec_batch_single_poison_rejects
+
+/-- info: 'UnisonBftCert.Proofs.ub10_channel1_zero_float_drift' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.ub10_channel1_zero_float_drift
+
+/-- info: 'UnisonBftCert.Proofs.ub10_no_integer_flip_of_margin' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.ub10_no_integer_flip_of_margin
+
+/-- info: 'UnisonBftCert.Proofs.p5_spherelut_packed_exact_zero_drift' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.p5_spherelut_packed_exact_zero_drift
+
+/-- info: 'UnisonBftCert.Proofs.p5_channel1_audit_gate_sound' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.p5_channel1_audit_gate_sound
+
+/-- info: 'UnisonBftCert.Proofs.p5_channel1_witness_zero_drift' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.p5_channel1_witness_zero_drift
+
+/-- info: 'UnisonBftCert.unisonbftcert_wire_json_lf_hygiene' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.unisonbftcert_wire_json_lf_hygiene
+
+/-- info: 'UnisonBftCert.unisonbftcert_golden_rows_lf_hygiene' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.unisonbftcert_golden_rows_lf_hygiene
+
+/-- info: 'UnisonBftCert.unisonbftcert_frontier_complete_pack' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.unisonbftcert_frontier_complete_pack
+
+/-- info: 'UnisonBftCert.nonvacuity_valid_unison_inhabitant' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.nonvacuity_valid_unison_inhabitant

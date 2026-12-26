@@ -1,0 +1,18 @@
+# UnisonBftCert — Pure-Init Lean 4.37.0 Verification of BFT Canonical-Integer LLM Inference (`arXiv:2612.08359`)
+> Formal 5-pillar proofs (P1-P5), separation witnesses (W1-W3), zero-dep exact-integer Python verifier, red-team suite (RT1-RT4), and read-only Channel-1 SphereLUT/mirage-bench audit for Alberto Sonnino & Lefteris Kokoris-Kogias (arXiv:2612.08359), consuming verbatim ConstellationCore v2.0.0 (Consensus, LinAlg, RatQ, CryptoPrim, WireJson, Protocol, CertComb; 49 refs, 0 duplicates).
+> Author: Jordan D. Endres (Independent Researcher, Madison, WI, ORCID 0009-0007-1081-324X, https://jordanendres.com). AI: Gemini 4 Neon (XHigh). Independent research; not affiliated with the authors of arXiv:2612.08359, Mysten Labs, Google/DeepMind/Alphabet, or Springer Nature.
+> Version: `v1.0.0` (Local Pre-Publish Sealed) | Canon: ConstellationCore v2.0.0 (https://doi.org/10.5281/zenodo.25448872)
+
+## Verified Metrics (0 B GPU)
+- Lean 4.37.0 (`lake_dir = "lean"`): 17 positive modules (16 project + 1 vendored `ConstellationCoreSingle.lean` v2.0.0, 59/59 Lake jobs, 0 Mathlib, 0 sorry, 0 native_decide)
+- Theorems: 61 project public (20 `[]`, 41 `[propext]`, 0 Classical.choice, 0 Quot.sound) + 438 canon = 499 total; 0 orphaned Tier-1 specs
+- Palomar `lean/Challenge.lean`: 40 `example`s, 40 `#guard_msgs` pins (12 `[]`, 28 `[propext]`); 5/5 kernels `KERNEL_PARANOID`
+- Golden parity: 128/128 balanced vectors across 8 families (`811` scalars + live SHA-256 digests, `agreement_rate = 1.0`, `pearson_r = 1.0`, `max_abs_drift = 0.0`)
+- Anti-Goodhart Dual TCB (24 project files / 25 total): Tier-1 49 LOC (`1.1369% <= 5.00%` of 4,310 project LOC) + Tier-2 391 + Proofs 1,600 + Host 2,270 = 4,310; + 5,726 vendor = 10,036 (`0.4882%`, 0-LOC delta vs `rc`)
+- Controls: 9/9 `lean/neg/neg_01..09.lean` kernel refutations (`rc = 1`, zero literal `sorry`); 17/17 `trust_audit` self-tests; 0 `ESC-01..10` findings; 4/4 `RT1-RT4`; 14/14 pytest; 0 `ruff`/`ty` issues; `reuse-audit` `PIN_VERIFIED`
+
+## Key Repo-Relative Files
+- `lean/Challenge.lean` & `lean/UnisonBftCert/Spec/SecuritySpec.lean`: 40 Palomar pins & 49-LOC Tier-1 spec
+- `lean/UnisonBftCert/Proofs/{CanonicalIntLayer,VerifiedGenQuorum,CheckpointEquivocation,ArgmaxAndBatchVerify,Channel1SphereLutBridge}.lean`: P1-P5 proofs
+- `python/{unison_bft,verify_parity}.py`, `scripts/channel1_connectome_unison_audit.py`, `tests/test_red_team.py`
+- `docs/REPORT.md`, `docs/TRUSTED_BASE.md`, `scripts/verify_all.py`, `comparator.json`, `formalization.yaml`

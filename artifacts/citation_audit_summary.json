@@ -1,0 +1,79 @@
+{
+  "schema_version": "unisonbftcert.citation_audit_summary.v1",
+  "ok": true,
+  "passed": true,
+  "manuscript": "docs/REPORT.md",
+  "parse_model": "gemini-4-neon-xhigh",
+  "compare_model": "gemini-4-neon-xhigh",
+  "total_references": 5,
+  "verified_references": 5,
+  "correct_count": 5,
+  "fabricated_references": 0,
+  "unresolved_count": 0,
+  "minor_inconsistency": 0,
+  "major_inconsistency": 0,
+  "skipped_count": 0,
+  "needs_web_search": 0,
+  "references": [
+    {
+      "ref_id": "ref-1",
+      "title": "Unison: Byzantine Fault Tolerant LLM Inference on Heterogeneous GPUs",
+      "year": "2026",
+      "status": "CORRECT",
+      "matched_source": "web_search",
+      "arxiv_id": "2612.08359",
+      "fulltext_source": "arxiv"
+    },
+    {
+      "ref_id": "ref-2",
+      "title": "The Byzantine Generals Problem",
+      "year": "1982",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "openalex_id": "W3137092842",
+      "doi": "10.1145/357172.357176",
+      "fulltext_source": "openalex"
+    },
+    {
+      "ref_id": "ref-3",
+      "title": "Practical Byzantine Fault Tolerance and Proactive Recovery",
+      "year": "2002",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "openalex_id": "W2114579022",
+      "doi": "10.1145/571637.571640",
+      "fulltext_source": null
+    },
+    {
+      "ref_id": "ref-4",
+      "title": "Fast Inference from Transformers via Speculative Decoding",
+      "year": "2023",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "openalex_id": "W4310561894",
+      "doi": "10.48550/arxiv.2211.17192",
+      "arxiv_id": "2211.17192",
+      "fulltext_source": "arxiv"
+    },
+    {
+      "ref_id": "ref-5",
+      "title": "The Lean 4 Theorem Prover and Programming Language",
+      "year": "2021",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "openalex_id": "W3178506813",
+      "doi": "10.1007/978-3-030-79876-5_37",
+      "fulltext_source": "openalex"
+    }
+  ],
+  "claim_entailment": {
+    "pdfs_matched": 4,
+    "pdfs_total": 5,
+    "claims_checked": 24,
+    "supported": 15,
+    "inconclusive": 7,
+    "contradicted": 0,
+    "no_fulltext": 2,
+    "note": "All 5/5 bibliographic references verified CORRECT (0 fabricated, 0 minor/major inconsistencies); 4/5 open full-text PDFs matched at sim = 1.000 (ref-3 ACM TOCS paywalled) with 15 supported claims, 0 contradictions, and 7 inconclusive notation/checkpoint-generalization items."
+  }
+}

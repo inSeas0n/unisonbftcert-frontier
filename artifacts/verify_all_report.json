@@ -1,0 +1,123 @@
+{
+  "schema_version": "unisonbftcert.verify_all.v1",
+  "ok": true,
+  "strict": true,
+  "vendor_pin": {
+    "ok": true,
+    "version": "2.0.0",
+    "sha256": "70b26e3c3f774b0b06b71ea53a3c6af8cd9599fa52db77fc4a46f228d2df3044",
+    "bytes": 318445
+  },
+  "lean_verification": {
+    "ok": true,
+    "lake_build_ok": true,
+    "verify_axioms_rc": 0,
+    "challenge_rc": 0,
+    "verify_axioms_pins": 61,
+    "challenge_pins": 40,
+    "challenge_examples": 40,
+    "namespace_axiom_splits": {
+      "UnisonBftCert": [
+        2,
+        2
+      ],
+      "UnisonBftCert.Core": [
+        8,
+        13
+      ],
+      "UnisonBftCert.Proofs": [
+        10,
+        26
+      ]
+    },
+    "disallowed_axioms": []
+  },
+  "golden_vectors_parity": {
+    "ok": true,
+    "emitted_sha256": "3e3986fbf1186a87d1fa0694e6d82d790cfc1a9613d0fa9817632dc2d207b999",
+    "disk_sha256": "3e3986fbf1186a87d1fa0694e6d82d790cfc1a9613d0fa9817632dc2d207b999",
+    "total_vectors": 128,
+    "exact_matches": 128,
+    "agreement_rate": 1.0,
+    "pearson_r": 1.0,
+    "max_abs_drift": 0.0
+  },
+  "negative_controls": {
+    "ok": true,
+    "total": 9,
+    "passed": 9,
+    "results": [
+      {
+        "file": "neg_01_p1_w2_fp_drift_claimed_equal.lean",
+        "rc": 1,
+        "genuine_refutation": true
+      },
+      {
+        "file": "neg_02_p2_w1_subthreshold_f_claimed_honest.lean",
+        "rc": 1,
+        "genuine_refutation": true
+      },
+      {
+        "file": "neg_03_p2_liveness_breach_excess_byzantine.lean",
+        "rc": 1,
+        "genuine_refutation": true
+      },
+      {
+        "file": "neg_04_p3_subquorum_intersection_claimed_ge_f_plus_1.lean",
+        "rc": 1,
+        "genuine_refutation": true
+      },
+      {
+        "file": "neg_05_p3_w3_conflicting_checkpoints_claimed_no_equivocator.lean",
+        "rc": 1,
+        "genuine_refutation": true
+      },
+      {
+        "file": "neg_06_p4_argmax_highest_id_tie_claimed_canonical.lean",
+        "rc": 1,
+        "genuine_refutation": true
+      },
+      {
+        "file": "neg_07_p4_poisoned_spec_batch_claimed_accepted.lean",
+        "rc": 1,
+        "genuine_refutation": true
+      },
+      {
+        "file": "neg_08_p5_zero_margin_claimed_strict_drift_free.lean",
+        "rc": 1,
+        "genuine_refutation": true
+      },
+      {
+        "file": "neg_09_axiom_classical_choice_rejected.lean",
+        "rc": 1,
+        "genuine_refutation": true
+      }
+    ]
+  },
+  "dual_tcb": {
+    "ok": true,
+    "disk_receipt_parity_ok": true,
+    "anti_goodhart_vendor_excluded": true,
+    "tier1_spec_loc": 49,
+    "project_owned_loc": 4310,
+    "tier1_percent": 1.1369,
+    "vendored_canon_loc": 5726,
+    "full_repo_loc": 10036,
+    "self_test_passed": 17,
+    "self_test_total": 17
+  },
+  "comparator": {
+    "ok": true,
+    "comparator_hash": "ef71e5906c28588199fcd56bcc8d97d9c1ff3c8a987c805a9ea6ded9d130af0e",
+    "theorem_count": 40
+  },
+  "channel1_audit": {
+    "ok": true
+  },
+  "hygiene": {
+    "ok": true,
+    "root_lean_toolchain_absent": true,
+    "crlf_files": [],
+    "leaks": []
+  }
+}

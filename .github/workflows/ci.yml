@@ -1,0 +1,64 @@
+name: UnisonBftCert CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      CUDA_VISIBLE_DEVICES: "-1"
+      ELAN_NO_UPDATE: "1"
+      PYTHONUTF8: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan & Lean 4.37.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.37.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build Pure-Init Lean 4.37.0 tower, check golden vectors & neg controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd lean
+          lake build
+          lake env lean -D warningAsError=true -D warn.sorry=true VerifyAxioms.lean
+          lake env lean -D warningAsError=true -D warn.sorry=true Challenge.lean
+          lake exe emit_golden_vectors --stdout | diff -u ../artifacts/golden_vectors.json -
+          for f in neg/neg_0[1-8]_*.lean; do
+            out=$(lake env lean -D warningAsError=true -D warn.sorry=true "$f" 2>&1 || true)
+            if lake env lean -D warningAsError=true -D warn.sorry=true "$f" >/dev/null 2>&1; then
+              echo "ERROR: $f unexpectedly succeeded"
+              exit 1
+            fi
+            echo "$out" | grep -q "proved that the proposition"
+            echo "$out" | grep -q "is false"
+          done
+          neg09_out=$(lake env lean -D warningAsError=true -D warn.sorry=true neg/neg_09_axiom_classical_choice_rejected.lean 2>&1 || true)
+          if lake env lean -D warningAsError=true -D warn.sorry=true neg/neg_09_axiom_classical_choice_rejected.lean >/dev/null 2>&1; then
+            echo "ERROR: neg_09 unexpectedly succeeded"
+            exit 1
+          fi
+          echo "$neg09_out" | grep -q "Classical.choice"
+
+      - name: Set up Python & uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Run ruff, ty, pytest, parity, Dual-TCB, verify_all & SHA256SUMS
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv run --no-project --with ruff ruff check --no-cache python/ scripts/ tests/
+          uv run --no-project --with ty ty check python/ scripts/
+          uv run --no-project --with pytest pytest tests/ -v -p no:cacheprovider
+          python3 -B python/verify_parity.py --strict
+          python3 -B scripts/trust_audit.py --self-test --pretty
+          python3 -B scripts/verify_all.py --strict --skip-lean-build --no-write
+          sha256sum -c SHA256SUMS.txt

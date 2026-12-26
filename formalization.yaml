@@ -1,0 +1,263 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "UnisonBftCert: Pure-Init Lean 4.37.0 Verification of Byzantine Fault-Tolerant Canonical-Integer LLM Inference (arXiv:2612.08359)"
+  description: >-
+    Pure Init-only Lean 4 (v4.37.0, 0 Mathlib, 0 sorry, 0 native_decide) formal verification
+    and zero-dependency exact-integer Python reference verifier for Alberto Sonnino and
+    Lefteris Kokoris-Kogias (arXiv:2612.08359), "Unison: Byzantine Fault Tolerant LLM
+    Inference on Heterogeneous GPUs" (2026-12). Consumes verbatim vendored
+    `ConstellationCore v2.0.0` (`Consensus`, `LinAlg`, `RatQ`, `CryptoPrim`, `WireJson`,
+    `Protocol`, `CertComb`; 49 canon references across 7 pillars, 0 duplicate candidates,
+    `PIN_VERIFIED`) to formalize all five pillars (`P1-P5`): P1 canonical exact-integer
+    GEMM/dot-product reduction-tree hardware determinism (`RedTree.eval = sumInt`) and
+    fixed-point floor/Euclidean quantization scaling invariance with separation witness `W2`
+    (`1000 == 1000` vs. FP drift `1000 != 1001`); P2 verified-generation `f+1` honesty
+    (`>= 1` honest provider), anti-steering safety (`proposedTok = canonicalTok`), and
+    crash/omission liveness (`H >= 2f+1 >= f+1`) under `n >= 3f+1` with boundary witness
+    `W1` (`n=7, f=2, |C|=f=2` steers `99 != 7`, blocked by `f+1=3`); P3 `2f+1` checkpoint
+    quorum intersection (`|Q1 ∩ Q2| >= f+1`, `>= 1` honest), accountable Byzantine
+    equivocation slashing, `Consensus.election_safety` and `commit_mono_no_rollback`
+    bridges, `CryptoPrim.sha256Bytes` checkpoint digest determinism, and witness `W3`
+    (`n=4, f=1, q1=q2=3 => inter=2`); P4 exact 3-logit and arbitrary-length canonical
+    lowest-ID integer argmax reduction invariance (`argmaxLR = argmaxRL`) and decoupled
+    `K`-token speculative-batch verification soundness (`1 < K` rounds, single-token poison
+    rejection); and P5 Channel-1 Connectome `SphereLUT` / `mirage-bench` zero-float-drift
+    bridge. Across 17 positive Pure-Init Lean modules under `lean/` (`lake_dir = "lean"`,
+    16 project-owned + 1 verbatim vendored `ConstellationCoreSingle.lean`, 59/59 Lake jobs),
+    proves 61 audited project-owned public theorems (20 zero-axiom `[]`, 41 `[propext]`,
+    0 `Classical.choice`, 0 `Quot.sound`) plus 438 vendored canon theorems (499 public
+    theorems total), restates 40 anonymous headline examples with 40 `#guard_msgs` axiom
+    pins (`12 []`, `28 [propext]`) in `lean/Challenge.lean`, refutes 9/9 lowercase failing
+    negative controls (`lean/neg/neg_01..09.lean`, zero literal `sorry`), verifies 128/128
+    Lean-emitted balanced golden vectors bit-for-bit against `python/unison_bft.py`
+    (`agreement_rate = 1.0`, `pearson_r = 1.0`, `max_abs_drift = 0.0`, live SHA-256 parity),
+    passes 4/4 adversarial red-team classes (`RT1-RT4`), runs strictly read-only Channel-1
+    Connectome `SphereLUT` & `mirage-bench` audits (`0` external writes, `0 B` GPU), clears
+    `rc purple audit-escapes --strict` (`0` findings across `ESC-01..10`), and enforces an
+    Anti-Goodhart Dual-TCB Tier-1 boundary of 1.1369% (49 / 4,310 project-owned LOC
+    excluding 5,726 LOC vendored canon; 10,036 full-repo LOC, full-repo ratio 0.4882%,
+    0-LOC delta vs `rc`). Independently replayed across 5/5 Lean 4 kernels (`con-leche`,
+    `con-ron`, `lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`).
+  authors:
+    - "Jordan D. Endres"
+  responsible_maintainers:
+    - "Jordan D. Endres"
+  license: "MIT AND CC0-1.0 AND CC-BY-4.0"
+
+classification:
+  arxiv:
+    - "cs.DC"
+    - "cs.CR"
+    - "cs.LG"
+    - "cs.LO"
+  msc2020:
+    - "68M14"
+    - "68T07"
+    - "68V15"
+    - "68W15"
+
+sources:
+  - title: "Unison: Byzantine Fault Tolerant LLM Inference on Heterogeneous GPUs"
+    authors:
+      - "Alberto Sonnino"
+      - "Lefteris Kokoris-Kogias"
+    id: "https://arxiv.org/abs/2612.08359"
+    type: "preprint"
+    location: "Canonical exact-integer inference specification, f+1 verified-generation protocol, 2f+1 checkpoint quorums & equivocation slashing, canonical lowest-ID argmax, and decoupled speculative batch verification"
+    relationship: "formalizes"
+    license: "arXiv"
+    author_endorsement: "none"
+    note: "Primary theoretical reference formalized in Pure-Init Lean 4.37.0 (61 audited project-owned public theorems across P1-P5, separation witnesses W1-W3, non-vacuity inhabitant, and Channel-1 SphereLUT / mirage-bench bridge) and verified 1:1 against 128 balanced golden vectors."
+  - title: "ConstellationCore v2.0.0: Shared Pure-Init Lean 4 Verification Canon (Consensus, LinAlg, RatQ, CryptoPrim, WireJson, Protocol, CertComb)"
+    authors:
+      - "Jordan D. Endres"
+    id: "https://doi.org/10.5281/zenodo.25448872"
+    type: "software"
+    location: "dist/ConstellationCoreSingle.lean (vendored verbatim at lean/Vendor/ConstellationCoreSingle.lean)"
+    relationship: "builds-on"
+    license: "MIT"
+    author_endorsement: "none"
+    note: "Verbatim unmodified shared canon (318,445 B, 5,726 stripped code LOC, 7,131 raw lines, 438 public canon theorems, commit f195c7e6e3f2d26ea8346d56290e245bbb4ab3a0, SHA-256 70b26e3c3f774b0b06b71ea53a3c6af8cd9599fa52db77fc4a46f228d2df3044), excluded from the project-owned Tier-1 TCB denominator."
+
+related_formalizations:
+  - id: "https://doi.org/10.5281/zenodo.25448872"
+    relationship: "builds-on"
+    note: >-
+      Consumes ConstellationCore v2.0.0 across Consensus, LinAlg, RatQ, CryptoPrim, WireJson,
+      Protocol, and CertComb (49 canon references, 0 duplicate candidates, PIN_VERIFIED) for
+      exact integer linear algebra, quorum intersection, consensus election safety, commit
+      monotonicity, SHA-256 digest binding, and LF-safe golden-vector JSON serialization.
+  - id: "https://github.com/pmhayden/passive-quantum-memory"
+    relationship: "other"
+    note: >-
+      Structural alignment with the Palomar minimal-import Challenge.lean, formalization.yaml
+      (v0.4), and comparator.json multi-kernel replay convention.
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon (XHigh)"
+      framework: "Antigravity"
+      tool_setup: >-
+        Pure-Init Lean 4.37.0 Lake build (`lake_dir = "lean"`), `#guard_msgs` exact axiom pinning,
+        9/9 lowercase failing negative controls (`lean/neg/neg_01..09.lean`), Lean-to-Python
+        exact golden-vector parity (128 balanced vectors across 8 families with live SHA-256),
+        zero-dep exact-integer Python verifier (`python/unison_bft.py`), 4-class red-team suite
+        (`RT1-RT4`), read-only Channel-1 Connectome SphereLUT & mirage-bench audit, 17/17
+        Anti-Goodhart Dual-TCB self-tests, `rc purple audit-escapes --strict`, and `agy-verify`
+        5-kernel paranoid replay
+      cost:
+        hardware: "CPU-only Lean 4.37.0 + Python 3 verification (0 B GPU)"
+  notes: >-
+    Research direction, specification architecture, and verification gates were directed and
+    reviewed by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance from Gemini 4 Neon
+    (XHigh); all Lean 4.37.0 proofs, negative controls, golden-vector parity checks, and 5-kernel
+    replays (`con-leche`, `con-ron`, `lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`)
+    were independently machine-checked. Independent personal research by Jordan D. Endres; not
+    affiliated with, endorsed by, or sponsored by the authors of arXiv:2612.08359, Mysten Labs,
+    Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio.
+
+status:
+  scope: >-
+    Covers 17 positive Pure-Init Lean 4.37.0 modules under `lean/` (`lake_dir = "lean"`: 16
+    project-owned modules + 1 verbatim vendored `ConstellationCoreSingle.lean`; 59/59 Lake jobs,
+    0 `sorry`, 0 Mathlib), 9 lowercase failing negative controls (`lean/neg/neg_01..09.lean`),
+    128 Lean-emitted balanced golden vectors (`agreement_rate = 1.0`, `pearson_r = 1.0`,
+    `max_abs_drift = 0.0`), zero-dep Python `python/{unison_bft,verify_parity}.py`, read-only
+    `scripts/channel1_connectome_unison_audit.py`, and 14 pytest red-team, parity, Channel-1
+    & governance tests. `lean/VerifyAxioms.lean` audits all 61 project-owned public theorems
+    (20 `[]`, 41 `[propext]`, 0 `Classical.choice`, 0 `Quot.sound`; plus 438 vendored canon
+    = 499 public theorems total). `lean/Challenge.lean` restates 40 anonymous headline
+    examples and axiom-pins 40 headline theorems (12 `[]`, 28 `[propext]`, 0 `Classical.choice`,
+    0 `Quot.sound`, 0 `sorryAx`, 0 `native_decide`).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+  lean_toolchain: "leanprover/lean4:v4.37.0"
+  challenge_file: "lean/Challenge.lean"
+  verification_command: "python scripts/verify_all.py --strict"
+  main_results:
+    - declaration: "UnisonBftCert.Proofs.ub01_redTree_eval_eq_sumInt"
+      file: "lean/UnisonBftCert/Proofs/CanonicalIntLayer.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.ub01_heterogeneous_tree_invariance"
+      file: "lean/UnisonBftCert/Proofs/CanonicalIntLayer.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.ub01_dot_three_term_reassoc_comm"
+      file: "lean/UnisonBftCert/Proofs/CanonicalIntLayer.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.ub01_prodTerms_sum_eq_dotIntList"
+      file: "lean/UnisonBftCert/Proofs/CanonicalIntLayer.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.ub01_dotIntList_reverse_invariance"
+      file: "lean/UnisonBftCert/Proofs/CanonicalIntLayer.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.ub01_dotInt_fin_comm_and_linearity"
+      file: "lean/UnisonBftCert/Proofs/CanonicalIntLayer.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.ub02_fixed_point_quant_scale_invariance"
+      file: "lean/UnisonBftCert/Proofs/CanonicalIntLayer.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.ub02_quant_layer_tree_determinism"
+      file: "lean/UnisonBftCert/Proofs/CanonicalIntLayer.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.ub02_canonical_vs_reversed_layer_eq"
+      file: "lean/UnisonBftCert/Proofs/CanonicalIntLayer.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.p1_w2_exact_int_vs_fp_drift"
+      file: "lean/UnisonBftCert/Proofs/CanonicalIntLayer.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.ub03_verified_gen_f_plus_1_honesty"
+      file: "lean/UnisonBftCert/Proofs/VerifiedGenQuorum.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.ub03_card_honest_ge_one"
+      file: "lean/UnisonBftCert/Proofs/VerifiedGenQuorum.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.ub04_verified_gen_anti_steering"
+      file: "lean/UnisonBftCert/Proofs/VerifiedGenQuorum.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.ub05_liveness_under_f_byzantine"
+      file: "lean/UnisonBftCert/Proofs/VerifiedGenQuorum.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.p2_verifiedGenCertAccept_sound"
+      file: "lean/UnisonBftCert/Proofs/VerifiedGenQuorum.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.p2_w1_subthreshold_steering_separation"
+      file: "lean/UnisonBftCert/Proofs/VerifiedGenQuorum.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.ub06_checkpoint_quorum_intersection"
+      file: "lean/UnisonBftCert/Proofs/CheckpointEquivocation.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.ub07_equivocation_safety_no_conflict"
+      file: "lean/UnisonBftCert/Proofs/CheckpointEquivocation.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.ub07_equivocation_slashing_accountability"
+      file: "lean/UnisonBftCert/Proofs/CheckpointEquivocation.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.p3_consensus_election_safety_bridge"
+      file: "lean/UnisonBftCert/Proofs/CheckpointEquivocation.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.p3_checkpoint_commit_mono_no_rollback"
+      file: "lean/UnisonBftCert/Proofs/CheckpointEquivocation.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.p3_checkpoint_digest_deterministic"
+      file: "lean/UnisonBftCert/Proofs/CheckpointEquivocation.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.p3_w3_quorum_intersection_slash_witness"
+      file: "lean/UnisonBftCert/Proofs/CheckpointEquivocation.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.ub08_argmax3_lr_eq_rl"
+      file: "lean/UnisonBftCert/Proofs/ArgmaxAndBatchVerify.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.ub08_argmax_unique_of_canonical_spec"
+      file: "lean/UnisonBftCert/Proofs/ArgmaxAndBatchVerify.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.ub08_argmaxLR_satisfies_canonical_spec"
+      file: "lean/UnisonBftCert/Proofs/ArgmaxAndBatchVerify.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.ub08_argmaxRL_satisfies_canonical_spec"
+      file: "lean/UnisonBftCert/Proofs/ArgmaxAndBatchVerify.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.ub08_argmaxLR_eq_argmaxRL"
+      file: "lean/UnisonBftCert/Proofs/ArgmaxAndBatchVerify.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.ub09_verifySpecBatch_iff_eq"
+      file: "lean/UnisonBftCert/Proofs/ArgmaxAndBatchVerify.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.ub09_spec_batch_soundness"
+      file: "lean/UnisonBftCert/Proofs/ArgmaxAndBatchVerify.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.ub09_spec_batch_single_poison_rejects"
+      file: "lean/UnisonBftCert/Proofs/ArgmaxAndBatchVerify.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.ub10_channel1_zero_float_drift"
+      file: "lean/UnisonBftCert/Proofs/Channel1SphereLutBridge.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.ub10_no_integer_flip_of_margin"
+      file: "lean/UnisonBftCert/Proofs/Channel1SphereLutBridge.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.p5_spherelut_packed_exact_zero_drift"
+      file: "lean/UnisonBftCert/Proofs/Channel1SphereLutBridge.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.p5_channel1_audit_gate_sound"
+      file: "lean/UnisonBftCert/Proofs/Channel1SphereLutBridge.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.p5_channel1_witness_zero_drift"
+      file: "lean/UnisonBftCert/Proofs/Channel1SphereLutBridge.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.unisonbftcert_wire_json_lf_hygiene"
+      file: "lean/UnisonBftCert.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.unisonbftcert_golden_rows_lf_hygiene"
+      file: "lean/UnisonBftCert.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.unisonbftcert_frontier_complete_pack"
+      file: "lean/UnisonBftCert.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.nonvacuity_valid_unison_inhabitant"
+      file: "lean/UnisonBftCert.lean"
+      sorry_count: 0

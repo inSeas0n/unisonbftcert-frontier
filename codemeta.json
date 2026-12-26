@@ -1,0 +1,43 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "UnisonBftCert: Pure-Init Lean 4.37.0 Verification of Byzantine Fault-Tolerant Canonical-Integer LLM Inference (arXiv:2612.08359)",
+  "version": "1.0.0",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "license": [
+    "https://spdx.org/licenses/MIT",
+    "https://spdx.org/licenses/CC0-1.0",
+    "https://spdx.org/licenses/CC-BY-4.0"
+  ],
+  "codeRepository": "https://github.com/inSeas0n/unisonbftcert-frontier",
+  "url": "https://jordanendres.com",
+  "programmingLanguage": [
+    "Lean 4",
+    "Python"
+  ],
+  "runtimePlatform": "Lean 4.37.0 (Pure Init) + Python 3 (stdlib only, 0 B GPU)",
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0009-0007-1081-324X",
+      "givenName": "Jordan D.",
+      "familyName": "Endres",
+      "email": "jdendres93@gmail.com",
+      "url": "https://jordanendres.com"
+    }
+  ],
+  "keywords": [
+    "Byzantine fault tolerance",
+    "LLM inference verification",
+    "canonical integer arithmetic",
+    "quorum intersection",
+    "equivocation slashing",
+    "speculative decoding",
+    "Lean 4",
+    "formal verification",
+    "ConstellationCore",
+    "Palomar"
+  ],
+  "description": "Pure-Init Lean 4 (v4.37.0, 0 Mathlib, 0 sorry) formal verification and zero-dependency exact-integer Python reference verifier for Alberto Sonnino and Lefteris Kokoris-Kogias (arXiv:2612.08359), Unison: Byzantine Fault Tolerant LLM Inference on Heterogeneous GPUs, consuming ConstellationCore v2.0.0 (Consensus, LinAlg, RatQ, CryptoPrim, WireJson, Protocol, CertComb; 49 refs across 7 pillars, 0 duplicates): 61 project-owned public theorems (20 zero-axiom [], 41 [propext], 0 Classical.choice, 0 Quot.sound) + 438 vendored canon = 499 total, 40 Challenge.lean examples / 40 axiom pins (5/5 Palomar kernels), 128/128 balanced golden vectors verified bit-for-bit against python/unison_bft.py (agreement_rate = 1.0, pearson_r = 1.0, max_abs_drift = 0.0), 4/4 adversarial red-team classes (RT1-RT4), read-only Channel-1 Connectome SphereLUT & mirage-bench audit, 9/9 lowercase neg/ kernel refutations, 17/17 Dual-TCB self-tests, and 1.1369% Tier-1 Dual-TCB (49 / 4,310 project LOC excluding 5,726 LOC vendored canon; 10,036 full-repo LOC, 0.4882%). Independent personal research by Jordan D. Endres with AI assistance from Gemini 4 Neon (XHigh); not affiliated with, endorsed by, or sponsored by the authors of arXiv:2612.08359, Mysten Labs, Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio."
+}
