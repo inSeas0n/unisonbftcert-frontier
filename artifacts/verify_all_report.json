@@ -99,10 +99,10 @@
     "disk_receipt_parity_ok": true,
     "anti_goodhart_vendor_excluded": true,
     "tier1_spec_loc": 49,
-    "project_owned_loc": 4310,
-    "tier1_percent": 1.1369,
+    "project_owned_loc": 4362,
+    "tier1_percent": 1.1233,
     "vendored_canon_loc": 5726,
-    "full_repo_loc": 10036,
+    "full_repo_loc": 10088,
     "self_test_passed": 17,
     "self_test_total": 17
   },
