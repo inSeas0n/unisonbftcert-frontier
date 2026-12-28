@@ -42,7 +42,27 @@
     "UnisonBftCert.unisonbftcert_wire_json_lf_hygiene",
     "UnisonBftCert.unisonbftcert_golden_rows_lf_hygiene",
     "UnisonBftCert.unisonbftcert_frontier_complete_pack",
-    "UnisonBftCert.nonvacuity_valid_unison_inhabitant"
+    "UnisonBftCert.nonvacuity_valid_unison_inhabitant",
+    "UnisonBftCert.Proofs.stephen_honest_quorum_overlap",
+    "UnisonBftCert.Proofs.stephen_byz_quorum_honest_witness",
+    "UnisonBftCert.Proofs.stephen_crash_quorum_overlap_witness",
+    "UnisonBftCert.Proofs.stephen_view_monotone",
+    "UnisonBftCert.Proofs.stephen_rejected_preserves_state",
+    "UnisonBftCert.Proofs.stephen_stale_view_sequencer_msg_rejected",
+    "UnisonBftCert.Proofs.stephen_nullified_slot_irreversible",
+    "UnisonBftCert.Proofs.stephen_nullified_slot_irreversible_reachable",
+    "UnisonBftCert.Proofs.stephen_committed_slot_immutable",
+    "UnisonBftCert.Proofs.stephen_linearizable_prefix_monotone",
+    "UnisonBftCert.Proofs.stephen_prophecy_consistency_preserved",
+    "UnisonBftCert.Proofs.stephen_cross_view_prophecy_agreement",
+    "UnisonBftCert.Proofs.stephen_prophecy_rules_out_nullify_after_commit",
+    "UnisonBftCert.Proofs.stephen_under_quorum_rejected",
+    "UnisonBftCert.Proofs.stephen_prophecy_violation_rejected",
+    "UnisonBftCert.Proofs.stephen_nonvacuity_inhabitant",
+    "UnisonBftCert.Proofs.stephen_mutant_m01_under_quorum_disproof",
+    "UnisonBftCert.Proofs.stephen_mutant_m02_overwrite_nullified_disproof",
+    "UnisonBftCert.Proofs.stephen_mutant_m03_stale_view_disproof",
+    "UnisonBftCert.Proofs.stephen_mutant_m04_skip_prophecy_disproof"
   ],
   "permitted_axioms": [
     "propext"
@@ -51,27 +71,30 @@
   "lake_dir": "lean",
   "lean_toolchain": "leanprover/lean4:v4.37.0",
   "challenge_file": "lean/Challenge.lean",
-  "comparator_hash": "ef71e5906c28588199fcd56bcc8d97d9c1ff3c8a987c805a9ea6ded9d130af0e",
+  "comparator_hash": "c064d5305a49192cdab1e7bdd45201093898414ecb65a2e6727b3441383d1b77",
   "file_sha256": {
-    "lean/Challenge.lean": "952248b6f347b94648b556b39586a0650bc7a87f2eb6b13759d3113181251487",
+    "lean/Challenge.lean": "76e7d5afdc48224529b5dbc6750478bf0e87d86928550100294b7dbe309705ee",
     "lean/EmitGoldenVectors.lean": "17ee8db121bd42ae162ec7828cb5a94dcbf127ea9eadda9dd2d35cf15ab9372b",
-    "lean/UnisonBftCert.lean": "e8c42c5041208c0bf0afd40214265fefc8faeb07ef2f37edf7cecd940caaa4d1",
+    "lean/EmitStephenVectors.lean": "888b1e74649365a17690f741a888fb55c707408cd542f7231ec1778dba2bb457",
+    "lean/UnisonBftCert.lean": "5810ab0f009e917375be83d87c84ce0e441dcb8ab31f4ca9183d62df87ee4c34",
     "lean/UnisonBftCert/Core.lean": "d9e60729a3e2667b95b82b950003aa18ef5d541c1d3d8c0c41eb5d8de9e0e83e",
     "lean/UnisonBftCert/Proofs/ArgmaxAndBatchVerify.lean": "9f5c2e96d0c161283afb984e33905201c3de87f671c8d7c2621c8d8b585d55a2",
     "lean/UnisonBftCert/Proofs/CanonicalIntLayer.lean": "3b3b72a565ce4ba08e406488e340a7b40d6bf82c9e31f8b0cf80be801563c7f3",
     "lean/UnisonBftCert/Proofs/Channel1SphereLutBridge.lean": "ace644cee2da09bbe815d0012db50d83672b283a44cd1880ae1ec67907e0f7b0",
     "lean/UnisonBftCert/Proofs/CheckpointEquivocation.lean": "89f687bebf625a75314e804493b919e6ddb41101e22498fa34f930549aa5b676",
+    "lean/UnisonBftCert/Proofs/StephenProphecyProofs.lean": "77e3f92639a0166737b444859c9998b508743d955480784f28b66a80a59821f4",
     "lean/UnisonBftCert/Proofs/VerifiedGenQuorum.lean": "dcec774e49e5ae6fed6648b384bdf7202001a919ec0ee66fb003a138132e690e",
     "lean/UnisonBftCert/Spec/ArgmaxAndBatchVerify.lean": "d2306dda4fd3e7aa4f01986c079946e7f68cefa213a84ba01547f336aca3843e",
     "lean/UnisonBftCert/Spec/CanonicalIntLayer.lean": "96bb08533cb6ebffc201f5021d720811629cf936d6b4fac7181e47a7be5a081d",
     "lean/UnisonBftCert/Spec/Channel1SphereLutBridge.lean": "26c1241ef96dbc827ebbf977af951910f597d4a3da1cea066f40ae581a21480d",
     "lean/UnisonBftCert/Spec/CheckpointEquivocation.lean": "9f52aec831a714e3cfe463be544012d185c463ced8ff3292072a89f9e53fde4e",
     "lean/UnisonBftCert/Spec/SecuritySpec.lean": "b97eec10c0c80311de2e9815f521e4f8df18cf710c2a11cb2dbbf0417ac48ed4",
+    "lean/UnisonBftCert/Spec/StephenProphecySpec.lean": "68e6954900e0e902f972e7dc198cf19ed670408e4459712a6951b9f80bb6483a",
     "lean/UnisonBftCert/Spec/VerifiedGenQuorum.lean": "58e235205b831f502aacd9fb6d321b1b1263ab71ee546f37b8276071045b8980",
     "lean/Vendor/ConstellationCoreSingle.lean": "70b26e3c3f774b0b06b71ea53a3c6af8cd9599fa52db77fc4a46f228d2df3044",
-    "lean/VerifyAxioms.lean": "ebe900c298238be480296f1026f87da02c0c5c515b065130ec9aba91c348218e",
+    "lean/VerifyAxioms.lean": "c96e3acf73df88ea0b12574f0b53b07efaeeb71ee66204826a796b1f1b1fdd95",
     "lean/lake-manifest.json": "dcca88f30ce49326d6edebf298cfcd0a29aed075daee0e6f63110bf3f2d3eb5b",
-    "lean/lakefile.toml": "ba853cbb516f6201aec774f44b597c9771ca209adc52fd093e18a3efc1067899",
+    "lean/lakefile.toml": "3b70b01375541f6b80c160c6a326b2b8ce72b6fd9c2798c9d542fb1c41c02701",
     "lean/lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e"
   },
   "paranoid_kernel_receipt": {
@@ -86,8 +109,8 @@
     "kernels_skipped": [
       "lean4lean:incompatible_olean_header_v4.37.0"
     ],
-    "paranoid_theorems_checked": 40,
-    "note": "100% Pure-Init Lean 4.37.0 (0 Mathlib, 0 sorryAx, 0 native_decide, 0 Classical.choice, 0 Quot.sound; strictly <= {propext}: 12 zero-axiom [], 28 [propext] across all 40 Challenge.lean pins; 20 [] and 41 [propext] across all 61 audited project public theorems + vendored ConstellationCore v2.0.0 @ f195c7e across Consensus, LinAlg, RatQ, CryptoPrim, WireJson, Protocol, and CertComb); full NDJSON export of all 40 Challenge.lean theorems replays cleanly across lean-kernel-challenge, leanchecker-paranoid, nanoda_bin, con-leche, and con-ron.",
+    "paranoid_theorems_checked": 60,
+    "note": "100% Pure-Init Lean 4.37.0 (0 Mathlib, 0 sorryAx, 0 native_decide, 0 Classical.choice, 0 Quot.sound; strictly <= {propext}: 17 zero-axiom [], 43 [propext] across all 60 Challenge.lean pins; 25 [] and 56 [propext] across all 81 audited project public theorems + vendored ConstellationCore v2.0.0 @ f195c7e across Consensus, LinAlg, RatQ, CryptoPrim, WireJson, Protocol, and CertComb); full NDJSON export of all 60 Challenge.lean theorems replays cleanly across lean-kernel-challenge, leanchecker-paranoid, nanoda_bin, con-leche, and con-ron.",
     "verify_command": "agy-verify publish-audit --repos unisonbftcert-frontier --include-staging --check-staging-meta --check-ux --paranoid --palomar-ready --pretty"
   }
 }

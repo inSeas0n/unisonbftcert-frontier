@@ -4,27 +4,27 @@
   "passed": true,
   "anti_goodhart_vendor_excluded": true,
   "max_tier1_ratio": 0.05,
-  "files_scanned_project": 25,
-  "files_scanned_total": 26,
+  "files_scanned_project": 31,
+  "files_scanned_total": 32,
   "strata_4_project_owned": {
     "tier1_spec_loc": 49,
     "tier1_transitive_closure_loc": 49,
     "tier1_transitive_closure_files": [
       "lean/UnisonBftCert/Spec/SecuritySpec.lean"
     ],
-    "tier2_model_loc": 391,
-    "disjoint_proof_lean_loc": 1600,
-    "safe_host_python_loc": 2322,
-    "total_project_owned_loc": 4362,
-    "tier1_ratio": 0.011233,
-    "tier1_percent": 1.1233,
-    "tier1_closure_ratio": 0.011233
+    "tier2_model_loc": 720,
+    "disjoint_proof_lean_loc": 2782,
+    "safe_host_python_loc": 3568,
+    "total_project_owned_loc": 7119,
+    "tier1_ratio": 0.006883,
+    "tier1_percent": 0.6883,
+    "tier1_closure_ratio": 0.006883
   },
   "stratum_5_vendored_canon": {
     "vendored_canon_loc": 5726,
-    "full_repo_loc": 10088,
-    "full_repo_tier1_ratio": 0.004857,
-    "full_repo_tier1_percent": 0.4857
+    "full_repo_loc": 12845,
+    "full_repo_tier1_ratio": 0.003815,
+    "full_repo_tier1_percent": 0.3815
   },
   "lean_holes_count": 0,
   "lean_holes": [],
@@ -32,14 +32,24 @@
   "python_violations": [],
   "per_file": [
     {
+      "file": "c_stephen/stephen_bft_runtime.c",
+      "stratum": "stratum4_safe_host",
+      "code_loc": 443
+    },
+    {
       "file": "lean/Challenge.lean",
       "stratum": "stratum3_disjoint_proofs",
-      "code_loc": 306
+      "code_loc": 472
     },
     {
       "file": "lean/EmitGoldenVectors.lean",
       "stratum": "stratum3_disjoint_proofs",
       "code_loc": 455
+    },
+    {
+      "file": "lean/EmitStephenVectors.lean",
+      "stratum": "stratum3_disjoint_proofs",
+      "code_loc": 200
     },
     {
       "file": "lean/UnisonBftCert/Core.lean",
@@ -65,6 +75,11 @@
       "file": "lean/UnisonBftCert/Proofs/CheckpointEquivocation.lean",
       "stratum": "stratum3_disjoint_proofs",
       "code_loc": 112
+    },
+    {
+      "file": "lean/UnisonBftCert/Proofs/StephenProphecyProofs.lean",
+      "stratum": "stratum3_disjoint_proofs",
+      "code_loc": 774
     },
     {
       "file": "lean/UnisonBftCert/Proofs/VerifiedGenQuorum.lean",
@@ -97,6 +112,11 @@
       "code_loc": 49
     },
     {
+      "file": "lean/UnisonBftCert/Spec/StephenProphecySpec.lean",
+      "stratum": "stratum2_tier2_model",
+      "code_loc": 329
+    },
+    {
       "file": "lean/UnisonBftCert/Spec/VerifiedGenQuorum.lean",
       "stratum": "stratum2_tier2_model",
       "code_loc": 29
@@ -104,7 +124,7 @@
     {
       "file": "lean/UnisonBftCert.lean",
       "stratum": "stratum3_disjoint_proofs",
-      "code_loc": 90
+      "code_loc": 92
     },
     {
       "file": "lean/Vendor/ConstellationCoreSingle.lean",
@@ -114,7 +134,12 @@
     {
       "file": "lean/VerifyAxioms.lean",
       "stratum": "stratum3_disjoint_proofs",
-      "code_loc": 123
+      "code_loc": 163
+    },
+    {
+      "file": "python/stephen_prophecy.py",
+      "stratum": "stratum4_safe_host",
+      "code_loc": 645
     },
     {
       "file": "python/unison_bft.py",
@@ -139,12 +164,12 @@
     {
       "file": "scripts/trust_audit.py",
       "stratum": "stratum4_safe_host",
-      "code_loc": 675
+      "code_loc": 735
     },
     {
       "file": "scripts/verify_all.py",
       "stratum": "stratum4_safe_host",
-      "code_loc": 401
+      "code_loc": 405
     },
     {
       "file": "tests/test_diffo_golden_parity.py",
@@ -157,9 +182,89 @@
       "code_loc": 90
     },
     {
+      "file": "tests/test_stephen_prophecy_parity.py",
+      "stratum": "stratum4_safe_host",
+      "code_loc": 85
+    },
+    {
       "file": "tests/test_unisonbftcert.py",
       "stratum": "stratum4_safe_host",
-      "code_loc": 300
+      "code_loc": 309
     }
-  ]
+  ],
+  "self_test": {
+    "ok": true,
+    "total_cases": 17,
+    "passed_cases": 17,
+    "cases": [
+      {
+        "name": "anti_goodhart_vendor_excluded",
+        "passed": true
+      },
+      {
+        "name": "reject_lean_sorry_after_string_double_dash",
+        "passed": true
+      },
+      {
+        "name": "reject_lean_sorry_after_quote_char_literal",
+        "passed": true
+      },
+      {
+        "name": "reject_lean_hole_after_primed_ident",
+        "passed": true
+      },
+      {
+        "name": "reject_lean_native_decide_after_nested_comment",
+        "passed": true
+      },
+      {
+        "name": "reject_python_eval_after_string_literal",
+        "passed": true
+      },
+      {
+        "name": "reject_python_shell_true_and_os_system",
+        "passed": true
+      },
+      {
+        "name": "accept_benign_python_string_literal",
+        "passed": true
+      },
+      {
+        "name": "reject_lean_interpolated_s_sorry",
+        "passed": true
+      },
+      {
+        "name": "reject_lean_interpolated_m_sorry",
+        "passed": true
+      },
+      {
+        "name": "accept_benign_lean_backtick_name_literal",
+        "passed": true
+      },
+      {
+        "name": "reject_python_ast_aliased_os_system",
+        "passed": true
+      },
+      {
+        "name": "reject_python_ast_variable_shell_kwarg",
+        "passed": true
+      },
+      {
+        "name": "reject_python_ast_getattr_builtins_eval",
+        "passed": true
+      },
+      {
+        "name": "reject_tier1_transitive_import_closure_breach",
+        "passed": true
+      },
+      {
+        "name": "reject_lean_interpolated_inner_quote_dash_sorry",
+        "passed": true
+      },
+      {
+        "name": "reject_lean_raw_string_inner_quote_dash_sorry",
+        "passed": true
+      }
+    ]
+  }
 }

@@ -70,6 +70,20 @@ sources:
     license: "arXiv"
     author_endorsement: "none"
     note: "Primary theoretical reference formalized in Pure-Init Lean 4.37.0 (61 audited project-owned public theorems across P1-P5, separation witnesses W1-W3, non-vacuity inhabitant, and Channel-1 SphereLUT / mirage-bench bridge) and verified 1:1 against 128 balanced golden vectors."
+  - title: "Stephen: Verifying Sequencer-Aided Coordination Systems with Cross-View Prophecy"
+    authors:
+      - "Jinkun Geng"
+      - "Muhammad Haseeb"
+      - "Daniel Qian"
+      - "Joseph Tassarotti"
+      - "Shuai Mu"
+    id: "https://arxiv.org/abs/2611.23811"
+    type: "preprint"
+    location: "Cross-view prophecy peek, Byzantine (3f+1) and crash (2f+1) quorum intersection, view-change slot-nullification irreversibility, stale-view sequencer rejection, and linearizable prefix monotonicity for Corfu/NOPaxos/SwitchBFT"
+    relationship: "formalizes"
+    license: "arXiv"
+    author_endorsement: "none"
+    note: "Formalized in Pure-Init Lean 4.37.0 (20 public flagship theorems: 5 zero-axiom [], 15 [propext]) with 64/64 3-way Lean-C11-Python parity and 4/4 isolated TempDir C11 BugInjection mutants."
   - title: "ConstellationCore v2.0.0: Shared Pure-Init Lean 4 Verification Canon (Consensus, LinAlg, RatQ, CryptoPrim, WireJson, Protocol, CertComb)"
     authors:
       - "Jordan D. Endres"
@@ -260,4 +274,64 @@ status:
       sorry_count: 0
     - declaration: "UnisonBftCert.nonvacuity_valid_unison_inhabitant"
       file: "lean/UnisonBftCert.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.stephen_honest_quorum_overlap"
+      file: "lean/UnisonBftCert/Proofs/StephenProphecyProofs.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.stephen_byz_quorum_honest_witness"
+      file: "lean/UnisonBftCert/Proofs/StephenProphecyProofs.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.stephen_crash_quorum_overlap_witness"
+      file: "lean/UnisonBftCert/Proofs/StephenProphecyProofs.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.stephen_view_monotone"
+      file: "lean/UnisonBftCert/Proofs/StephenProphecyProofs.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.stephen_rejected_preserves_state"
+      file: "lean/UnisonBftCert/Proofs/StephenProphecyProofs.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.stephen_stale_view_sequencer_msg_rejected"
+      file: "lean/UnisonBftCert/Proofs/StephenProphecyProofs.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.stephen_nullified_slot_irreversible"
+      file: "lean/UnisonBftCert/Proofs/StephenProphecyProofs.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.stephen_nullified_slot_irreversible_reachable"
+      file: "lean/UnisonBftCert/Proofs/StephenProphecyProofs.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.stephen_committed_slot_immutable"
+      file: "lean/UnisonBftCert/Proofs/StephenProphecyProofs.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.stephen_linearizable_prefix_monotone"
+      file: "lean/UnisonBftCert/Proofs/StephenProphecyProofs.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.stephen_prophecy_consistency_preserved"
+      file: "lean/UnisonBftCert/Proofs/StephenProphecyProofs.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.stephen_cross_view_prophecy_agreement"
+      file: "lean/UnisonBftCert/Proofs/StephenProphecyProofs.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.stephen_prophecy_rules_out_nullify_after_commit"
+      file: "lean/UnisonBftCert/Proofs/StephenProphecyProofs.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.stephen_under_quorum_rejected"
+      file: "lean/UnisonBftCert/Proofs/StephenProphecyProofs.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.stephen_prophecy_violation_rejected"
+      file: "lean/UnisonBftCert/Proofs/StephenProphecyProofs.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.stephen_nonvacuity_inhabitant"
+      file: "lean/UnisonBftCert/Proofs/StephenProphecyProofs.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.stephen_mutant_m01_under_quorum_disproof"
+      file: "lean/UnisonBftCert/Proofs/StephenProphecyProofs.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.stephen_mutant_m02_overwrite_nullified_disproof"
+      file: "lean/UnisonBftCert/Proofs/StephenProphecyProofs.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.stephen_mutant_m03_stale_view_disproof"
+      file: "lean/UnisonBftCert/Proofs/StephenProphecyProofs.lean"
+      sorry_count: 0
+    - declaration: "UnisonBftCert.Proofs.stephen_mutant_m04_skip_prophecy_disproof"
+      file: "lean/UnisonBftCert/Proofs/StephenProphecyProofs.lean"
       sorry_count: 0

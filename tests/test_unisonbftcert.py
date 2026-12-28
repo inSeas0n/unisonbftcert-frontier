@@ -25,14 +25,15 @@ EXPECTED_CORE_COMMIT = "f195c7e6e3f2d26ea8346d56290e245bbb4ab3a0"
 EXPECTED_CORE_SHA256 = "70b26e3c3f774b0b06b71ea53a3c6af8cd9599fa52db77fc4a46f228d2df3044"
 EXPECTED_CORE_BYTES = 318445
 EXPECTED_TOTAL_VECTORS = 128
-EXPECTED_CHALLENGE_PINS = 40
-EXPECTED_CHALLENGE_EXAMPLES = 40
-EXPECTED_VERIFY_AXIOMS_PINS = 61
-EXPECTED_NEG_FILES = 9
+EXPECTED_STEPHEN_VECTORS = 64
+EXPECTED_CHALLENGE_PINS = 60
+EXPECTED_CHALLENGE_EXAMPLES = 60
+EXPECTED_VERIFY_AXIOMS_PINS = 81
+EXPECTED_NEG_FILES = 13
 EXPECTED_NAMESPACE_AXIOMS = {
     "UnisonBftCert": (2, 2),
     "UnisonBftCert.Core": (8, 13),
-    "UnisonBftCert.Proofs": (10, 26),
+    "UnisonBftCert.Proofs": (15, 41),
 }
 
 HOST_LEAK_RE = re.compile(
@@ -190,7 +191,12 @@ def test_verify_axioms_and_challenge_pins_strictly_propext() -> None:
     for lf in sorted(lean_dir.rglob("*.lean")):
         if "Vendor" in lf.parts or "neg" in lf.parts:
             continue
-        if lf.name in ("VerifyAxioms.lean", "Challenge.lean", "EmitGoldenVectors.lean"):
+        if lf.name in (
+            "VerifyAxioms.lean",
+            "Challenge.lean",
+            "EmitGoldenVectors.lean",
+            "EmitStephenVectors.lean",
+        ):
             continue
         stripped = strip_lean_comments_and_strings(lf.read_text(encoding="utf-8"))
         ns = ""
@@ -318,6 +324,9 @@ def test_host_leak_regex_catches_json_escaped_paths_and_repo_is_clean() -> None:
     text_exts = {
         ".lean",
         ".py",
+        ".c",
+        ".h",
+        ".diff",
         ".sh",
         ".json",
         ".sha256",

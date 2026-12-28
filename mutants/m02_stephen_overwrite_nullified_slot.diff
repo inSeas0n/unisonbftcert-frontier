@@ -1,0 +1,14 @@
+--- a/c_stephen/stephen_bft_runtime.c
++++ b/c_stephen/stephen_bft_runtime.c
+@@ -236,5 +236,10 @@
+         /* Guard 2: Nullified slots are permanently irreversible (mutated by m02). */
+         if (cur.state == STEPHEN_SLOT_NULLIFIED) {
+-            stephen_reject(st, STEPHEN_REASON_NULLIFIED_IRREVERSIBLE, out);
++            nxt.log[act->slot].state = STEPHEN_SLOT_COMMITTED;
++            nxt.log[act->slot].view = st->current_view;
++            nxt.log[act->slot].payload = act->payload;
++            nxt.prophecy[act->slot].kind = STEPHEN_PROPHECY_WILL_COMMIT;
++            nxt.prophecy[act->slot].payload = act->payload;
++            stephen_accept(&nxt, out);
+             return;
+         }

@@ -37,6 +37,7 @@ TIER2_FILES = {
     "lean/UnisonBftCert/Spec/CheckpointEquivocation.lean",
     "lean/UnisonBftCert/Spec/ArgmaxAndBatchVerify.lean",
     "lean/UnisonBftCert/Spec/Channel1SphereLutBridge.lean",
+    "lean/UnisonBftCert/Spec/StephenProphecySpec.lean",
 }
 VENDOR_PREFIX = "lean/Vendor/"
 EXCLUDED_DIRS = {
@@ -79,6 +80,64 @@ PY_FORBIDDEN_OS_ATTRS = {
     "spawnvpe",
 }
 PY_FORBIDDEN_GETATTR_NAMES = PY_FORBIDDEN_CALLS | PY_FORBIDDEN_OS_ATTRS | {"loads", "load"}
+C11_FORBIDDEN_CALL_RE = re.compile(
+    r"\b(system|popen|dlopen|execv|execve|execvp|execl|execlp|malloc|calloc|realloc|free)\s*\("
+)
+
+
+def strip_c11_comments(src: str, *, mask_strings: bool = False) -> str:
+    """Strip C11 `/* ... */` and `//` comments while respecting string and char literals."""
+    out: list[str] = []
+    i, n = 0, len(src)
+    while i < n:
+        ch = src[i]
+        nxt = src[i + 1] if i + 1 < n else ""
+        if ch == "/" and nxt == "*":
+            i += 2
+            while i < n:
+                if src[i] == "*" and i + 1 < n and src[i + 1] == "/":
+                    i += 2
+                    break
+                if src[i] == "\n":
+                    out.append("\n")
+                i += 1
+            continue
+        if ch == "/" and nxt == "/":
+            while i < n and src[i] != "\n":
+                i += 1
+            continue
+        if ch in ('"', "'"):
+            quote = ch
+            out.append(" " if mask_strings else ch)
+            i += 1
+            while i < n:
+                c = src[i]
+                if c == "\\" and i + 1 < n:
+                    out.append("  " if mask_strings else src[i : i + 2])
+                    i += 2
+                    continue
+                if c == quote:
+                    out.append(" " if mask_strings else c)
+                    i += 1
+                    break
+                out.append(("\n" if c == "\n" else " ") if mask_strings else c)
+                i += 1
+            continue
+        out.append(ch)
+        i += 1
+    return "".join(out)
+
+
+def scan_c11_file(src: str) -> tuple[int, list[str]]:
+    """Count C11 code LOC and scan for forbidden exec/heap calls with comment+literal hygiene."""
+    code_no_comments = strip_c11_comments(src, mask_strings=False)
+    loc = count_nonblank_lines(code_no_comments)
+    masked = strip_c11_comments(src, mask_strings=True)
+    hits: list[str] = []
+    for lineno, ln in enumerate(masked.splitlines(), 1):
+        for m in C11_FORBIDDEN_CALL_RE.finditer(ln):
+            hits.append(f"L{lineno}: forbidden C11 call {m.group(1)}()")
+    return loc, hits
 
 
 def _is_lean_ident_char(ch: str) -> bool:
@@ -505,6 +564,13 @@ def scan_trust_boundary(repo_root: Path, *, max_tier1_ratio: float = 0.05) -> di
         elif p.suffix == ".py":
             raw = p.read_text(encoding="utf-8")
             loc, hits = scan_python_file(raw)
+            for h in hits:
+                py_violations.append({"file": rel_posix, "detail": h})
+            safe_host_loc += loc
+            per_file.append({"file": rel_posix, "stratum": "stratum4_safe_host", "code_loc": loc})
+        elif p.suffix in (".c", ".h"):
+            raw = p.read_text(encoding="utf-8")
+            loc, hits = scan_c11_file(raw)
             for h in hits:
                 py_violations.append({"file": rel_posix, "detail": h})
             safe_host_loc += loc

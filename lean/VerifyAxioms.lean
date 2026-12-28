@@ -1,7 +1,7 @@
 /-
-  VerifyAxioms — Exhaustive Axiom Audit of All 61 Project-Owned Public Theorems
+  VerifyAxioms — Exhaustive Axiom Audit of All 81 Project-Owned Public Theorems
   Pure-Init Lean 4.37.0 (0 Mathlib, 0 sorryAx, 0 native_decide, 0 Classical.choice, 0 Quot.sound).
-  Axiom ceiling: strictly <= {propext} (`20` zero-axiom `[]`, `41` `[propext]`).
+  Axiom ceiling: strictly <= {propext} (`25` zero-axiom `[]`, `56` `[propext]`).
 -/
 import UnisonBftCert
 
@@ -262,3 +262,85 @@ import UnisonBftCert
 /-- info: 'UnisonBftCert.nonvacuity_valid_unison_inhabitant' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms UnisonBftCert.nonvacuity_valid_unison_inhabitant
+
+/-! ### UnisonBftCert.Proofs — P6 Stephen Cross-View Prophecy (`arXiv:2611.23811`, 20 Theorems: 5 `[]`, 15 `[propext]`) -/
+
+/-- info: 'UnisonBftCert.Proofs.stephen_honest_quorum_overlap' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.stephen_honest_quorum_overlap
+
+/-- info: 'UnisonBftCert.Proofs.stephen_byz_quorum_honest_witness' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.stephen_byz_quorum_honest_witness
+
+/-- info: 'UnisonBftCert.Proofs.stephen_crash_quorum_overlap_witness' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.stephen_crash_quorum_overlap_witness
+
+/-- info: 'UnisonBftCert.Proofs.stephen_view_monotone' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.stephen_view_monotone
+
+/-- info: 'UnisonBftCert.Proofs.stephen_rejected_preserves_state' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.stephen_rejected_preserves_state
+
+/-- info: 'UnisonBftCert.Proofs.stephen_stale_view_sequencer_msg_rejected' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.stephen_stale_view_sequencer_msg_rejected
+
+/-- info: 'UnisonBftCert.Proofs.stephen_nullified_slot_irreversible' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.stephen_nullified_slot_irreversible
+
+/-- info: 'UnisonBftCert.Proofs.stephen_nullified_slot_irreversible_reachable' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.stephen_nullified_slot_irreversible_reachable
+
+/-- info: 'UnisonBftCert.Proofs.stephen_committed_slot_immutable' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.stephen_committed_slot_immutable
+
+/-- info: 'UnisonBftCert.Proofs.stephen_linearizable_prefix_monotone' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.stephen_linearizable_prefix_monotone
+
+/-- info: 'UnisonBftCert.Proofs.stephen_prophecy_consistency_preserved' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.stephen_prophecy_consistency_preserved
+
+/-- info: 'UnisonBftCert.Proofs.stephen_cross_view_prophecy_agreement' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.stephen_cross_view_prophecy_agreement
+
+/-- info: 'UnisonBftCert.Proofs.stephen_prophecy_rules_out_nullify_after_commit' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.stephen_prophecy_rules_out_nullify_after_commit
+
+/-- info: 'UnisonBftCert.Proofs.stephen_under_quorum_rejected' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.stephen_under_quorum_rejected
+
+/-- info: 'UnisonBftCert.Proofs.stephen_prophecy_violation_rejected' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.stephen_prophecy_violation_rejected
+
+/-- info: 'UnisonBftCert.Proofs.stephen_nonvacuity_inhabitant' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.stephen_nonvacuity_inhabitant
+
+/-- info: 'UnisonBftCert.Proofs.stephen_mutant_m01_under_quorum_disproof' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.stephen_mutant_m01_under_quorum_disproof
+
+/-- info: 'UnisonBftCert.Proofs.stephen_mutant_m02_overwrite_nullified_disproof' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.stephen_mutant_m02_overwrite_nullified_disproof
+
+/-- info: 'UnisonBftCert.Proofs.stephen_mutant_m03_stale_view_disproof' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.stephen_mutant_m03_stale_view_disproof
+
+/-- info: 'UnisonBftCert.Proofs.stephen_mutant_m04_skip_prophecy_disproof' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.stephen_mutant_m04_skip_prophecy_disproof

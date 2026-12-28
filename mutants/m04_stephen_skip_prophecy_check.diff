@@ -1,0 +1,31 @@
+--- a/c_stephen/stephen_bft_runtime.c
++++ b/c_stephen/stephen_bft_runtime.c
+@@ -126,22 +126,14 @@
+ /* Guard 4a: Cross-view prophecy commit consistency (mutated by m04). */
+ static bool stephen_prophecy_allows_commit(const StephenState *st, uint32_t slot, uint64_t payload) {
+-    if (slot >= st->num_slots) {
+-        return true;
+-    }
+-    const StephenProphecy *p = &st->prophecy[slot];
+-    if (p->kind == STEPHEN_PROPHECY_WILL_COMMIT) {
+-        return p->payload == payload;
+-    }
+-    if (p->kind == STEPHEN_PROPHECY_WILL_NULLIFY) {
+-        return false;
+-    }
++    (void)st;
++    (void)slot;
++    (void)payload;
+     return true;
+ }
+ 
+ /* Guard 4b: Cross-view prophecy nullification consistency (mutated by m04). */
+ static bool stephen_prophecy_allows_nullify(const StephenState *st, uint32_t slot) {
+-    if (slot >= st->num_slots) {
+-        return true;
+-    }
+-    return st->prophecy[slot].kind != STEPHEN_PROPHECY_WILL_COMMIT;
++    (void)st;
++    (void)slot;
++    return true;
+ }

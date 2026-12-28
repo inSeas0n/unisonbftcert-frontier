@@ -10,3 +10,7 @@
 /tmp/
 *.o
 *.a
+*.obj
+*.pdb
+*.exe
+*.ilk

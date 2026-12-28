@@ -1,5 +1,5 @@
 /-
-  Challenge — Palomar Mirror of Headline P1–P5 Theorems, Separation Witnesses & Capstone
+  Challenge — Palomar Mirror of Headline P1–P6 Theorems, Stephen Cross-View Prophecy & Capstone
   Pure-Init Lean 4.37.0 (0 Mathlib, 0 sorryAx, 0 native_decide, 0 Classical.choice, 0 Quot.sound).
   Every headline theorem is restated as an anonymous `example` and pinned with
   `#guard_msgs (whitespace := lax) in #print axioms` confirming axioms strictly <= {propext}.
@@ -282,7 +282,155 @@ example :
         (exactMarginRatQ ch1WitnessBest ch1WitnessRunner ch1WitnessScaleQ (by decide))) :=
   nonvacuity_valid_unison_inhabitant
 
-/-! ### Palomar `#print axioms` Pins (40 Headline Theorems, Strictly `<= {propext}`) -/
+/-! ### P6: Stephen Sequencer-Aided Coordination & Cross-View Prophecy (`arXiv:2611.23811`) -/
+
+example (n f q1 q2 : Nat) :
+    (byzQuorumOk n f q1 = true → byzQuorumOk n f q2 = true →
+      n + f < 2 * q1 ∧ n + f < q1 + q2 ∧ f + 1 ≤ q1 + q2 - n) ∧
+    (crashQuorumOk n f q1 = true → crashQuorumOk n f q2 = true →
+      n < 2 * q1 ∧ n < q1 + q2 ∧ 1 ≤ q1 + q2 - n) :=
+  stephen_honest_quorum_overlap n f q1 q2
+
+example {n : Nat} (f : Nat) (byz q1 q2 : Fin n → Bool)
+    (hn : n = 3 * f + 1) (hbyz : countFin byz ≤ f)
+    (hq1 : 2 * f + 1 ≤ countFin q1) (hq2 : 2 * f + 1 ≤ countFin q2) :
+    ∃ v : Fin n, q1 v = true ∧ q2 v = true ∧ byz v = false :=
+  stephen_byz_quorum_honest_witness f byz q1 q2 hn hbyz hq1 hq2
+
+example {n : Nat} (f : Nat) (q1 q2 : Fin n → Bool)
+    (hn : n = 2 * f + 1)
+    (hq1 : f + 1 ≤ countFin q1) (hq2 : f + 1 ≤ countFin q2) :
+    ∃ v : Fin n, q1 v = true ∧ q2 v = true :=
+  stephen_crash_quorum_overlap_witness f q1 q2 hn hq1 hq2
+
+example (st : StephenState) (act : StephenAction) :
+    st.currentView ≤ (stephenTransition st act).nextState.currentView :=
+  stephen_view_monotone st act
+
+example (st : StephenState) (act : StephenAction)
+    (hrej : (stephenTransition st act).accepted = false) :
+    (stephenTransition st act).nextState = st :=
+  stephen_rejected_preserves_state st act hrej
+
+example (st : StephenState) (msg : SeqMsg) (qSize : Nat)
+    (hstale : msg.view < st.currentView) :
+    (stephenTransition st (.seqTentative msg)).accepted = false ∧
+    (stephenTransition st (.seqTentative msg)).nextState = st ∧
+    (stephenTransition st (.quorumCommit msg qSize)).accepted = false ∧
+    (stephenTransition st (.quorumCommit msg qSize)).nextState = st :=
+  stephen_stale_view_sequencer_msg_rejected st msg qSize hstale
+
+example (st : StephenState) (act : StephenAction)
+    (s : SlotId) (v0 : ViewId) (hnull : logGet st.log s = .Nullified v0) :
+    logGet (stephenTransition st act).nextState.log s = .Nullified v0 :=
+  stephen_nullified_slot_irreversible st act s v0 hnull
+
+example {s0 s1 : StephenState}
+    (hr : StephenReachable s0 s1) (slot : SlotId) (v0 : ViewId)
+    (hnull : logGet s0.log slot = .Nullified v0) :
+    logGet s1.log slot = .Nullified v0 ∧
+    ∀ (v : ViewId) (p : PayloadId), logGet s1.log slot ≠ .Committed v p :=
+  stephen_nullified_slot_irreversible_reachable hr slot v0 hnull
+
+example (st : StephenState) (act : StephenAction)
+    (s : SlotId) (v0 : ViewId) (p0 : PayloadId)
+    (hcomm : logGet st.log s = .Committed v0 p0) :
+    ∃ v1 : ViewId, logGet (stephenTransition st act).nextState.log s = .Committed v1 p0 :=
+  stephen_committed_slot_immutable st act s v0 p0 hcomm
+
+example {s0 s1 : StephenState} (hr : StephenReachable s0 s1) :
+    s0.currentView ≤ s1.currentView ∧
+    (∀ (slot : SlotId) (v0 : ViewId) (p : PayloadId),
+      logGet s0.log slot = .Committed v0 p → ∃ v1 : ViewId, logGet s1.log slot = .Committed v1 p) ∧
+    committedPrefixLen s0.log ≤ committedPrefixLen s1.log :=
+  stephen_linearizable_prefix_monotone hr
+
+example {s0 s1 : StephenState} (hinv : StephenProphecyInv s0) (hr : StephenReachable s0 s1) :
+    StephenProphecyInv s1 :=
+  stephen_prophecy_consistency_preserved hinv hr
+
+example {s0 s1 s2 : StephenState}
+    (hinv0 : StephenProphecyInv s0)
+    (hr01 : StephenReachable s0 s1) (hr12 : StephenReachable s1 s2)
+    (slot : SlotId) (v1 v2 : ViewId) (p1 p2 : PayloadId)
+    (hc1 : logGet s1.log slot = .Committed v1 p1)
+    (hc2 : logGet s2.log slot = .Committed v2 p2) :
+    p1 = p2 ∧ s1.currentView ≤ s2.currentView ∧
+    (∀ (logA logB : ReplicaLog) (pm : ProphecyMap), CrossViewProphecyOracleSpec logA logB pm) :=
+  stephen_cross_view_prophecy_agreement hinv0 hr01 hr12 slot v1 v2 p1 p2 hc1 hc2
+
+example {s0 s1 : StephenState}
+    (hinv0 : StephenProphecyInv s0) (hr : StephenReachable s0 s1)
+    (slot : SlotId) (p : PayloadId)
+    (hpm : prophecyPeek s0.prophecy slot = .WillCommit p) :
+    ∀ v : ViewId, logGet s1.log slot ≠ .Nullified v :=
+  stephen_prophecy_rules_out_nullify_after_commit hinv0 hr slot p hpm
+
+example (st : StephenState) (msg : SeqMsg)
+    (nextView : ViewId) (slot : SlotId) (payload qSize : Nat)
+    (hbad : stephenQuorumOk st.mode st.n st.f qSize = false) :
+    (stephenTransition st (.quorumCommit msg qSize)).accepted = false ∧
+    (stephenTransition st (.viewChangeNullify nextView slot qSize)).accepted = false ∧
+    (stephenTransition st (.viewChangeRecoverCommit nextView slot payload qSize)).accepted = false :=
+  stephen_under_quorum_rejected st msg nextView slot payload qSize hbad
+
+example (st : StephenState) (msg : SeqMsg)
+    (nextView : ViewId) (slot : SlotId) (qSize : Nat) :
+    (prophecyAllowsCommit st.prophecy msg.slot msg.payload = false →
+      (stephenTransition st (.quorumCommit msg qSize)).accepted = false) ∧
+    (prophecyAllowsNullify st.prophecy slot = false →
+      (stephenTransition st (.viewChangeNullify nextView slot qSize)).accepted = false) :=
+  stephen_prophecy_violation_rejected st msg nextView slot qSize
+
+example :
+    stephenNonVacStep1.accepted = true ∧
+    stephenNonVacStep2.accepted = true ∧
+    stephenNonVacStep3.accepted = true ∧
+    stephenNonVacStep4.accepted = true ∧
+    stephenNonVacCrashStep.accepted = true ∧
+    logGet stephenNonVacStep4.nextState.log 0 = .Committed 1 42 ∧
+    logGet stephenNonVacStep4.nextState.log 1 = .Nullified 2 ∧
+    logGet stephenNonVacStep4.nextState.log 2 = .Committed 3 77 ∧
+    stephenNonVacStep4.nextState.currentView = 3 ∧
+    committedPrefixLen stephenNonVacStep4.nextState.log = 1 ∧
+    prophecyConsistentBool stephenNonVacStep4.nextState.log stephenNonVacStep4.nextState.prophecy = true ∧
+    prophecyConsistentBool stephenNonVacCrashStep.nextState.log stephenNonVacCrashStep.nextState.prophecy = true :=
+  stephen_nonvacuity_inhabitant
+
+example :
+    stephenM01BuggyQuorumOk 4 1 2 = true ∧
+    byzQuorumOk 4 1 2 = false ∧
+    ¬ (4 + 1 < 2 * 2) ∧
+    (stephenTransition stephenM01State stephenM01Action).accepted = false ∧
+    (stephenTransition stephenM01State stephenM01Action).reasonCode = stephenReasonUnderQuorum :=
+  stephen_mutant_m01_under_quorum_disproof
+
+example :
+    logGet stephenM02State.log 1 = .Nullified 1 ∧
+    logGet stephenM02BuggyLog 1 = .Committed 2 99 ∧
+    prophecyConsistentBool stephenM02BuggyLog stephenM02State.prophecy = false ∧
+    (stephenTransition stephenM02State stephenM02Action).accepted = false ∧
+    (stephenTransition stephenM02State stephenM02Action).reasonCode = stephenReasonNullifiedIrreversible :=
+  stephen_mutant_m02_overwrite_nullified_disproof
+
+example :
+    stephenM03BuggyViewOk 0 2 = true ∧
+    (0 < stephenM03State.currentView) ∧
+    (stephenTransition stephenM03State stephenM03Action).accepted = false ∧
+    (stephenTransition stephenM03State stephenM03Action).reasonCode = stephenReasonStaleView ∧
+    (stephenTransition stephenM03State stephenM03Action).nextState = stephenM03State :=
+  stephen_mutant_m03_stale_view_disproof
+
+example :
+    prophecyPeek stephenM04State.prophecy 0 = .WillCommit 77 ∧
+    prophecyAllowsNullify stephenM04State.prophecy 0 = false ∧
+    logGet stephenM04BuggyLog 0 = .Nullified 2 ∧
+    prophecyConsistentBool stephenM04BuggyLog stephenM04State.prophecy = false ∧
+    (stephenTransition stephenM04State stephenM04Action).accepted = false ∧
+    (stephenTransition stephenM04State stephenM04Action).reasonCode = stephenReasonProphecyViolation :=
+  stephen_mutant_m04_skip_prophecy_disproof
+
+/-! ### Palomar `#print axioms` Pins (60 Headline Theorems, Strictly `<= {propext}`) -/
 
 /-- info: 'UnisonBftCert.Proofs.ub01_redTree_eval_eq_sumInt' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
@@ -443,3 +591,83 @@ example :
 /-- info: 'UnisonBftCert.nonvacuity_valid_unison_inhabitant' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms UnisonBftCert.nonvacuity_valid_unison_inhabitant
+
+/-- info: 'UnisonBftCert.Proofs.stephen_honest_quorum_overlap' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.stephen_honest_quorum_overlap
+
+/-- info: 'UnisonBftCert.Proofs.stephen_byz_quorum_honest_witness' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.stephen_byz_quorum_honest_witness
+
+/-- info: 'UnisonBftCert.Proofs.stephen_crash_quorum_overlap_witness' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.stephen_crash_quorum_overlap_witness
+
+/-- info: 'UnisonBftCert.Proofs.stephen_view_monotone' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.stephen_view_monotone
+
+/-- info: 'UnisonBftCert.Proofs.stephen_rejected_preserves_state' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.stephen_rejected_preserves_state
+
+/-- info: 'UnisonBftCert.Proofs.stephen_stale_view_sequencer_msg_rejected' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.stephen_stale_view_sequencer_msg_rejected
+
+/-- info: 'UnisonBftCert.Proofs.stephen_nullified_slot_irreversible' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.stephen_nullified_slot_irreversible
+
+/-- info: 'UnisonBftCert.Proofs.stephen_nullified_slot_irreversible_reachable' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.stephen_nullified_slot_irreversible_reachable
+
+/-- info: 'UnisonBftCert.Proofs.stephen_committed_slot_immutable' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.stephen_committed_slot_immutable
+
+/-- info: 'UnisonBftCert.Proofs.stephen_linearizable_prefix_monotone' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.stephen_linearizable_prefix_monotone
+
+/-- info: 'UnisonBftCert.Proofs.stephen_prophecy_consistency_preserved' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.stephen_prophecy_consistency_preserved
+
+/-- info: 'UnisonBftCert.Proofs.stephen_cross_view_prophecy_agreement' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.stephen_cross_view_prophecy_agreement
+
+/-- info: 'UnisonBftCert.Proofs.stephen_prophecy_rules_out_nullify_after_commit' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.stephen_prophecy_rules_out_nullify_after_commit
+
+/-- info: 'UnisonBftCert.Proofs.stephen_under_quorum_rejected' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.stephen_under_quorum_rejected
+
+/-- info: 'UnisonBftCert.Proofs.stephen_prophecy_violation_rejected' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.stephen_prophecy_violation_rejected
+
+/-- info: 'UnisonBftCert.Proofs.stephen_nonvacuity_inhabitant' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.stephen_nonvacuity_inhabitant
+
+/-- info: 'UnisonBftCert.Proofs.stephen_mutant_m01_under_quorum_disproof' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.stephen_mutant_m01_under_quorum_disproof
+
+/-- info: 'UnisonBftCert.Proofs.stephen_mutant_m02_overwrite_nullified_disproof' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.stephen_mutant_m02_overwrite_nullified_disproof
+
+/-- info: 'UnisonBftCert.Proofs.stephen_mutant_m03_stale_view_disproof' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.stephen_mutant_m03_stale_view_disproof
+
+/-- info: 'UnisonBftCert.Proofs.stephen_mutant_m04_skip_prophecy_disproof' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms UnisonBftCert.Proofs.stephen_mutant_m04_skip_prophecy_disproof

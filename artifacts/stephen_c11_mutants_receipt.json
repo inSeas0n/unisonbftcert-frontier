@@ -1,0 +1,77 @@
+{
+  "schema_version": "unisonbftcert.stephen_c11_mutants.v1",
+  "paper_ref": "arXiv:2611.23811",
+  "ok": true,
+  "compiler_used": "msvc-cl-14.44.35207 (/nologo /std:c11 /O1 /Z7 /W4 /WX)",
+  "total_mutants": 4,
+  "caught_mutants": 4,
+  "live_repo_unchanged": true,
+  "live_tree_sha256_before": "f7615cf6c55bdafb0cca0b3ea4b33bddc91564e324f530178de764cecb7ea0c1",
+  "live_tree_sha256_after": "f7615cf6c55bdafb0cca0b3ea4b33bddc91564e324f530178de764cecb7ea0c1",
+  "results": [
+    {
+      "mutant_id": "m01",
+      "diff_file": "mutants/m01_stephen_under_quorum_merge.diff",
+      "diff_sha256": "2cfc4388bc7d998589d3a51aa1e5f89499e6d68f8dd0dac7175d6731ecdd65a9",
+      "witness_token": "WITNESS_M01_UNDER_QUORUM_VIEW_CHANGE",
+      "compiled_clean": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "mismatched_vectors": 4,
+      "false_accepts": 4,
+      "sample_caught_ids": [
+        "sp_033",
+        "sp_035",
+        "sp_036",
+        "sp_038"
+      ]
+    },
+    {
+      "mutant_id": "m02",
+      "diff_file": "mutants/m02_stephen_overwrite_nullified_slot.diff",
+      "diff_sha256": "d256265b483914ca16cb05efa3027e10f593675a94ee1a3261aede89ec488393",
+      "witness_token": "WITNESS_M02_OVERWRITE_NULLIFIED_SLOT",
+      "compiled_clean": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "mismatched_vectors": 4,
+      "false_accepts": 4,
+      "sample_caught_ids": [
+        "sp_041",
+        "sp_044",
+        "sp_045",
+        "sp_048"
+      ]
+    },
+    {
+      "mutant_id": "m03",
+      "diff_file": "mutants/m03_stephen_accept_stale_view_msg.diff",
+      "diff_sha256": "9056451caeb841ea017d4a04706cd88a8d34021cdaad7084a8d3f95dd3843a6d",
+      "witness_token": "WITNESS_M03_STALE_VIEW_SEQUENCER_MSG",
+      "compiled_clean": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "mismatched_vectors": 4,
+      "false_accepts": 4,
+      "sample_caught_ids": [
+        "sp_049",
+        "sp_050",
+        "sp_051",
+        "sp_052"
+      ]
+    },
+    {
+      "mutant_id": "m04",
+      "diff_file": "mutants/m04_stephen_skip_prophecy_check.diff",
+      "diff_sha256": "652b3c2f4866a9aa1a779817d29cf4e9a1ef9fb3646fcb7d1d0805aeeb4804b6",
+      "witness_token": "WITNESS_M04_SKIP_PROPHECY_CHECK",
+      "compiled_clean": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "mismatched_vectors": 6,
+      "false_accepts": 6,
+      "sample_caught_ids": [
+        "sp_057",
+        "sp_058",
+        "sp_059",
+        "sp_060"
+      ]
+    }
+  ]
+}

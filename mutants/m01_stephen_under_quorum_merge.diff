@@ -1,0 +1,14 @@
+--- a/c_stephen/stephen_bft_runtime.c
++++ b/c_stephen/stephen_bft_runtime.c
+@@ -116,4 +116,10 @@
+ /* Guard 1: View-change quorum admissibility (mutated by m01). */
+ static bool stephen_view_change_quorum_guard(uint32_t mode, uint64_t n, uint64_t f, uint64_t q) {
+-    return stephen_quorum_ok(mode, n, f, q);
++    if (mode == STEPHEN_MODE_BYZANTINE) {
++        return (n == (3u * f + 1u)) && (q >= (f + 1u)) && (q <= n);
++    }
++    if (mode == STEPHEN_MODE_CRASH) {
++        return (n == (2u * f + 1u)) && (q >= 1u) && (q <= n);
++    }
++    return false;
+ }

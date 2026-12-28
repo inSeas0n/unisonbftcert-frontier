@@ -1,0 +1,19 @@
+{
+  "schema_version": "unisonbftcert.stephen_prophecy_parity.v1",
+  "paper_ref": "arXiv:2611.23811",
+  "verdict": "PASS_THREE_WAY_PARITY",
+  "pass": true,
+  "compiler_used": "msvc-cl-14.44.35207 (/nologo /std:c11 /O1 /Z7 /W4 /WX)",
+  "golden_vectors_sha256": "91f86486f4442bdbe343ddbe093069e80bbefaebc8a4da1298c348388312ff46",
+  "total_vectors": 64,
+  "accept_vectors": 32,
+  "reject_vectors": 32,
+  "exact_matches": 64,
+  "agreement_rate": 1.0,
+  "pearson_r_lean_python": 1.0,
+  "pearson_r_lean_c11": 1.0,
+  "pearson_r_python_c11": 1.0,
+  "max_abs_drift": 0.0,
+  "scalar_comparisons": 1664,
+  "mismatches": []
+}

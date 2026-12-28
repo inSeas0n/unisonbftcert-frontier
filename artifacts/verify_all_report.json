@@ -13,9 +13,9 @@
     "lake_build_ok": true,
     "verify_axioms_rc": 0,
     "challenge_rc": 0,
-    "verify_axioms_pins": 61,
-    "challenge_pins": 40,
-    "challenge_examples": 40,
+    "verify_axioms_pins": 81,
+    "challenge_pins": 60,
+    "challenge_examples": 60,
     "namespace_axiom_splits": {
       "UnisonBftCert": [
         2,
@@ -26,8 +26,8 @@
         13
       ],
       "UnisonBftCert.Proofs": [
-        10,
-        26
+        15,
+        41
       ]
     },
     "disallowed_axioms": []
@@ -44,8 +44,8 @@
   },
   "negative_controls": {
     "ok": true,
-    "total": 9,
-    "passed": 9,
+    "total": 13,
+    "passed": 13,
     "results": [
       {
         "file": "neg_01_p1_w2_fp_drift_claimed_equal.lean",
@@ -91,6 +91,26 @@
         "file": "neg_09_axiom_classical_choice_rejected.lean",
         "rc": 1,
         "genuine_refutation": true
+      },
+      {
+        "file": "neg_stephen_01_under_quorum_claimed_accepted.lean",
+        "rc": 1,
+        "genuine_refutation": true
+      },
+      {
+        "file": "neg_stephen_02_nullified_slot_claimed_overwritable.lean",
+        "rc": 1,
+        "genuine_refutation": true
+      },
+      {
+        "file": "neg_stephen_03_stale_view_msg_claimed_accepted.lean",
+        "rc": 1,
+        "genuine_refutation": true
+      },
+      {
+        "file": "neg_stephen_04_prophecy_violation_claimed_accepted.lean",
+        "rc": 1,
+        "genuine_refutation": true
       }
     ]
   },
@@ -99,17 +119,17 @@
     "disk_receipt_parity_ok": true,
     "anti_goodhart_vendor_excluded": true,
     "tier1_spec_loc": 49,
-    "project_owned_loc": 4362,
-    "tier1_percent": 1.1233,
+    "project_owned_loc": 7119,
+    "tier1_percent": 0.6883,
     "vendored_canon_loc": 5726,
-    "full_repo_loc": 10088,
+    "full_repo_loc": 12845,
     "self_test_passed": 17,
     "self_test_total": 17
   },
   "comparator": {
     "ok": true,
-    "comparator_hash": "ef71e5906c28588199fcd56bcc8d97d9c1ff3c8a987c805a9ea6ded9d130af0e",
-    "theorem_count": 40
+    "comparator_hash": "c064d5305a49192cdab1e7bdd45201093898414ecb65a2e6727b3441383d1b77",
+    "theorem_count": 60
   },
   "channel1_audit": {
     "ok": true

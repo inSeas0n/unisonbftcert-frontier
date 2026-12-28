@@ -1,0 +1,8 @@
+--- a/c_stephen/stephen_bft_runtime.c
++++ b/c_stephen/stephen_bft_runtime.c
+@@ -121,4 +121,4 @@
+ /* Guard 3: Sequencer message view equality (mutated by m03). */
+ static bool stephen_seq_view_match_guard(uint64_t msg_view, uint64_t cur_view) {
+-    return msg_view == cur_view;
++    return msg_view <= cur_view;
+ }

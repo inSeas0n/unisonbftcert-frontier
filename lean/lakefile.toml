@@ -1,6 +1,6 @@
 name = "UnisonBftCert"
 version = "1.0.0"
-defaultTargets = ["UnisonBftCert", "Challenge", "VerifyAxioms", "emit_golden_vectors"]
+defaultTargets = ["UnisonBftCert", "Challenge", "VerifyAxioms", "emit_golden_vectors", "emit_stephen_vectors"]
 
 moreLeanArgs = ["-DwarningAsError=true", "-Dwarn.sorry=true"]
 
@@ -24,3 +24,7 @@ roots = ["VerifyAxioms"]
 [[lean_exe]]
 name = "emit_golden_vectors"
 root = "EmitGoldenVectors"
+
+[[lean_exe]]
+name = "emit_stephen_vectors"
+root = "EmitStephenVectors"

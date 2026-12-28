@@ -12,11 +12,13 @@ import UnisonBftCert.Spec.VerifiedGenQuorum
 import UnisonBftCert.Spec.CheckpointEquivocation
 import UnisonBftCert.Spec.ArgmaxAndBatchVerify
 import UnisonBftCert.Spec.Channel1SphereLutBridge
+import UnisonBftCert.Spec.StephenProphecySpec
 import UnisonBftCert.Proofs.CanonicalIntLayer
 import UnisonBftCert.Proofs.VerifiedGenQuorum
 import UnisonBftCert.Proofs.CheckpointEquivocation
 import UnisonBftCert.Proofs.ArgmaxAndBatchVerify
 import UnisonBftCert.Proofs.Channel1SphereLutBridge
+import UnisonBftCert.Proofs.StephenProphecyProofs
 
 namespace UnisonBftCert
 
