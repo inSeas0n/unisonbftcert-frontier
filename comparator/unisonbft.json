@@ -71,11 +71,11 @@
   "lake_dir": "lean",
   "lean_toolchain": "leanprover/lean4:v4.37.0",
   "challenge_file": "lean/Challenge.lean",
-  "comparator_hash": "c064d5305a49192cdab1e7bdd45201093898414ecb65a2e6727b3441383d1b77",
+  "comparator_hash": "1b4ad4da66d6bfb5c5b8d562d664f1b7f009eb70624e54c71947fbaad6d16eee",
   "file_sha256": {
     "lean/Challenge.lean": "76e7d5afdc48224529b5dbc6750478bf0e87d86928550100294b7dbe309705ee",
-    "lean/EmitGoldenVectors.lean": "17ee8db121bd42ae162ec7828cb5a94dcbf127ea9eadda9dd2d35cf15ab9372b",
-    "lean/EmitStephenVectors.lean": "888b1e74649365a17690f741a888fb55c707408cd542f7231ec1778dba2bb457",
+    "lean/EmitGoldenVectors.lean": "fabba79364f8fea33f093227d81fe417b649146602cfd967d743a4061a856bb7",
+    "lean/EmitStephenVectors.lean": "147ef0088f80bc1f6b329149d2960d9c78d9f011512823b01080557bfa0ce0e4",
     "lean/UnisonBftCert.lean": "5810ab0f009e917375be83d87c84ce0e441dcb8ab31f4ca9183d62df87ee4c34",
     "lean/UnisonBftCert/Core.lean": "d9e60729a3e2667b95b82b950003aa18ef5d541c1d3d8c0c41eb5d8de9e0e83e",
     "lean/UnisonBftCert/Proofs/ArgmaxAndBatchVerify.lean": "9f5c2e96d0c161283afb984e33905201c3de87f671c8d7c2621c8d8b585d55a2",
@@ -94,7 +94,7 @@
     "lean/Vendor/ConstellationCoreSingle.lean": "70b26e3c3f774b0b06b71ea53a3c6af8cd9599fa52db77fc4a46f228d2df3044",
     "lean/VerifyAxioms.lean": "c96e3acf73df88ea0b12574f0b53b07efaeeb71ee66204826a796b1f1b1fdd95",
     "lean/lake-manifest.json": "dcca88f30ce49326d6edebf298cfcd0a29aed075daee0e6f63110bf3f2d3eb5b",
-    "lean/lakefile.toml": "3b70b01375541f6b80c160c6a326b2b8ce72b6fd9c2798c9d542fb1c41c02701",
+    "lean/lakefile.toml": "dd7bd0bd6e9fe14c6aa4685591fdd964c6bbb156e54fca105e694c1c8cdc6e1d",
     "lean/lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e"
   },
   "paranoid_kernel_receipt": {

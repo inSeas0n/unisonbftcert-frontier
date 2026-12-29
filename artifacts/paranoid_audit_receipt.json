@@ -3,10 +3,13 @@
   "lean_check_level": "KERNEL_PARANOID",
   "paranoid": true,
   "palomar_ready": true,
-  "check_git_hygiene": true,
+  "kernel67": true,
+  "check_ux": true,
   "kernels_passed": [
     "con-leche",
     "con-ron",
+    "kernel6-trusted-closure",
+    "kernel7-qed-leaf",
     "lean-kernel-challenge",
     "leanchecker-paranoid",
     "nanoda_bin"
@@ -14,7 +17,8 @@
   "kernels_skipped": [
     "lean4lean:incompatible_olean_header_v4.37.0"
   ],
-  "include_staging": true,
+  "site_root": "",
+  "include_staging": false,
   "online": false,
   "total_repos": 1,
   "failed_repos": 0,
@@ -26,18 +30,24 @@
       "doi_synced": true,
       "sha256_policy": "full",
       "sha256_verified": true,
-      "sha256_count": 87,
-      "git_hygiene_checked": true,
-      "git_hygiene_clean": true,
+      "sha256_count": 88,
+      "ux_checked": true,
+      "ux_clean": true,
+      "readme_bytes": 9730,
+      "readme_badges": 5,
+      "readme_max_para_words": 44,
+      "llms_txt_bytes": 2506,
       "lean_lexical_clean": true,
       "lean_total_files": 33,
       "lean_pos_files": 20,
       "lean_neg_files": 13,
       "lean_pos_theorems": 609,
-      "comparator_hash": "c064d5305a49192cdab1e7bdd45201093898414ecb65a2e6727b3441383d1b77",
+      "comparator_hash": "1b4ad4da66d6bfb5c5b8d562d664f1b7f009eb70624e54c71947fbaad6d16eee",
       "kernels_passed": [
         "con-leche",
         "con-ron",
+        "kernel6-trusted-closure",
+        "kernel7-qed-leaf",
         "lean-kernel-challenge",
         "leanchecker-paranoid",
         "nanoda_bin"
@@ -48,6 +58,28 @@
       "paranoid_checked_files": 1,
       "paranoid_theorems_checked": 60,
       "palomar_ready": true,
+      "kernel6_trusted_closure": {
+        "status": "PASS_TRUSTED_CLOSURE",
+        "checked_targets": 60,
+        "smuggled_count": 0,
+        "zero_writes": true
+      },
+      "kernel7_qed_leaf": {
+        "schema_version": "palomar.kernel7.qed_leaf.go.v1",
+        "outcome": "passed",
+        "advisor_non_interference": true,
+        "phase1_pre_import_passed": true,
+        "phase2_compiled_scanned": true,
+        "modules_scanned": 19,
+        "decls_scanned": 517,
+        "theorems_scanned": 137
+      },
+      "palomar_7kernel_passed": true,
+      "trust_profile": {
+        "checking_class": "C3",
+        "artifact_boundary": "A",
+        "profile": "C3/A"
+      },
       "tex_files": 0,
       "tex_thm_envs": 0,
       "version": "1.0.0",

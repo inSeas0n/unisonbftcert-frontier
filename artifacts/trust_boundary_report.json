@@ -13,18 +13,18 @@
       "lean/UnisonBftCert/Spec/SecuritySpec.lean"
     ],
     "tier2_model_loc": 720,
-    "disjoint_proof_lean_loc": 2782,
+    "disjoint_proof_lean_loc": 2788,
     "safe_host_python_loc": 3568,
-    "total_project_owned_loc": 7119,
-    "tier1_ratio": 0.006883,
-    "tier1_percent": 0.6883,
-    "tier1_closure_ratio": 0.006883
+    "total_project_owned_loc": 7125,
+    "tier1_ratio": 0.006877,
+    "tier1_percent": 0.6877,
+    "tier1_closure_ratio": 0.006877
   },
   "stratum_5_vendored_canon": {
     "vendored_canon_loc": 5726,
-    "full_repo_loc": 12845,
-    "full_repo_tier1_ratio": 0.003815,
-    "full_repo_tier1_percent": 0.3815
+    "full_repo_loc": 12851,
+    "full_repo_tier1_ratio": 0.003813,
+    "full_repo_tier1_percent": 0.3813
   },
   "lean_holes_count": 0,
   "lean_holes": [],
@@ -44,12 +44,12 @@
     {
       "file": "lean/EmitGoldenVectors.lean",
       "stratum": "stratum3_disjoint_proofs",
-      "code_loc": 455
+      "code_loc": 459
     },
     {
       "file": "lean/EmitStephenVectors.lean",
       "stratum": "stratum3_disjoint_proofs",
-      "code_loc": 200
+      "code_loc": 202
     },
     {
       "file": "lean/UnisonBftCert/Core.lean",

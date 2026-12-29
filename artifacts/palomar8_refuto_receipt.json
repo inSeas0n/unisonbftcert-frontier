@@ -1,0 +1,76 @@
+{
+  "ok": true,
+  "verdict": "PASS",
+  "version": "1.1.0",
+  "mode": "full8",
+  "kernels": "all",
+  "repo": "unisonbftcert-frontier",
+  "lean_toolchain": "v4.37.0",
+  "lean_lexical_clean": true,
+  "lean_total_files": 20,
+  "lean_pos_files": 20,
+  "lean_neg_files": 0,
+  "lean_pos_theorems": 609,
+  "comparator_hash": "1b4ad4da66d6bfb5c5b8d562d664f1b7f009eb70624e54c71947fbaad6d16eee",
+  "kernels_passed": [
+    "con-leche",
+    "con-ron",
+    "kernel6-trusted-closure",
+    "kernel7-qed-leaf",
+    "kernel8-refuto",
+    "lean-kernel-challenge",
+    "leanchecker-paranoid",
+    "nanoda_bin"
+  ],
+  "kernels_skipped": [
+    "lean4lean:incompatible_olean_header_v4.37.0"
+  ],
+  "paranoid_checked_files": 1,
+  "paranoid_theorems_checked": 60,
+  "kernel6_trusted_closure": {
+    "status": "PASS_TRUSTED_CLOSURE",
+    "checked_targets": 60,
+    "smuggled_count": 0,
+    "zero_writes": true
+  },
+  "kernel7_qed_leaf": {
+    "schema_version": "palomar.kernel7.qed_leaf.go.v1",
+    "outcome": "passed",
+    "advisor_non_interference": true,
+    "phase1_pre_import_passed": true,
+    "phase2_compiled_scanned": true,
+    "modules_scanned": 19,
+    "decls_scanned": 517,
+    "theorems_scanned": 137,
+    "zero_axiom_targets": 17
+  },
+  "kernel8_refuto": {
+    "schema_version": "palomar.kernel8.refuto.go.v1",
+    "status": "PASS_REFUTO_CLEAN",
+    "specs_scanned": 40,
+    "theorems_scanned": 60,
+    "refuted_count": 0,
+    "classification": {
+      "witnessed": 5,
+      "unverified_quantified_or_complex": 63,
+      "refuted_vacuous": 0
+    },
+    "z3_mode": "auto",
+    "z3_used": true,
+    "z3_path": "z3.exe",
+    "z3_checks": 5
+  },
+  "contract": {
+    "checked": true,
+    "ready": true
+  },
+  "trust_profile": {
+    "checking_class": "C3",
+    "artifact_boundary": "A",
+    "profile": "C3/A"
+  },
+  "palomar_7kernel_passed": true,
+  "palomar_8kernel_passed": true,
+  "zero_writes": true,
+  "violations": []
+}

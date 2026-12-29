@@ -11,9 +11,11 @@
     7. p4_speculative_batch_verify      (16 vectors: K-token batches + RT4 single-token poisoning)
     8. p5_channel1_spherelut_bridge     (16 vectors: SphereLUT 0-drift weights + integer margins)
 
-  CLI: `lake exe emit_golden_vectors --stdout` or `lake env lean --run EmitGoldenVectors.lean --stdout`.
+  CLI: `lake exe emit_golden_vectors --stdout`, `lake exe emit_golden_vectors --stephen --stdout`,
+  or `lake env lean --run EmitGoldenVectors.lean --stdout`.
 -/
 import UnisonBftCert
+import EmitStephenVectors
 
 open ConstellationCore
 open ConstellationCore.RatQ
@@ -530,9 +532,12 @@ private def renderFullJson : String :=
   "}\n"
 
 def main (args : List String) : IO Unit := do
-  let toStdout := args.any (fun a => a == "--stdout")
-  if toStdout then
-    IO.print renderFullJson
+  if args.any (fun a => a == "--stephen") then
+    UnisonBftCert.EmitStephenVectors.emitMain args
   else
-    IO.FS.writeFile "../artifacts/golden_vectors.json" renderFullJson
-    IO.println ("Wrote ../artifacts/golden_vectors.json (" ++ toString allVectors.length ++ " vectors)")
+    let toStdout := args.any (fun a => a == "--stdout")
+    if toStdout then
+      IO.print renderFullJson
+    else
+      IO.FS.writeFile "../artifacts/golden_vectors.json" renderFullJson
+      IO.println ("Wrote ../artifacts/golden_vectors.json (" ++ toString allVectors.length ++ " vectors)")

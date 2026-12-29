@@ -119,16 +119,16 @@
     "disk_receipt_parity_ok": true,
     "anti_goodhart_vendor_excluded": true,
     "tier1_spec_loc": 49,
-    "project_owned_loc": 7119,
-    "tier1_percent": 0.6883,
+    "project_owned_loc": 7125,
+    "tier1_percent": 0.6877,
     "vendored_canon_loc": 5726,
-    "full_repo_loc": 12845,
+    "full_repo_loc": 12851,
     "self_test_passed": 17,
     "self_test_total": 17
   },
   "comparator": {
     "ok": true,
-    "comparator_hash": "c064d5305a49192cdab1e7bdd45201093898414ecb65a2e6727b3441383d1b77",
+    "comparator_hash": "1b4ad4da66d6bfb5c5b8d562d664f1b7f009eb70624e54c71947fbaad6d16eee",
     "theorem_count": 60
   },
   "channel1_audit": {

@@ -10,9 +10,11 @@
     7. reject_stale_view_non_monotone (8 reject: stale/future sequencer views & view rollback -> m03)
     8. reject_prophecy_or_conflict    (8 reject: cross-view prophecy violation & commit conflict -> m04)
 
-  CLI: `lake exe emit_stephen_vectors --stdout` or writes `../artifacts/stephen_prophecy_golden_vectors.json`.
+  CLI: `lake exe emit_golden_vectors --stephen --stdout` or writes `../artifacts/stephen_prophecy_golden_vectors.json`.
 -/
 import UnisonBftCert
+
+namespace UnisonBftCert.EmitStephenVectors
 
 open ConstellationCore.WireJson
 open UnisonBftCert.Spec
@@ -239,10 +241,12 @@ private def renderStephenJson : String :=
   "  ]\n" ++
   "}\n"
 
-def main (args : List String) : IO Unit := do
+def emitMain (args : List String) : IO Unit := do
   let toStdout := args.any (fun a => a == "--stdout")
   if toStdout then
     IO.print renderStephenJson
   else
     IO.FS.writeFile "../artifacts/stephen_prophecy_golden_vectors.json" renderStephenJson
     IO.println ("Wrote ../artifacts/stephen_prophecy_golden_vectors.json (" ++ toString allStephenVectors.length ++ " vectors)")
+
+end UnisonBftCert.EmitStephenVectors
